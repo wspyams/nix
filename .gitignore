@@ -1,0 +1,7 @@
+result
+result-*
+
+.direnv/
+
+# written by the dev shell (git-hooks.nix)
+.pre-commit-config.yaml

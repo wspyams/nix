@@ -1,0 +1,208 @@
+{
+  "$declared": {
+    "agenix": "github:ryantm/agenix/feature/post-quantum-age",
+    "bot": "git+file:///home/yamil/bot?ref=main",
+    "chaotic": "github:chaotic-cx/nyx/nyxpkgs-unstable",
+    "disko": "github:nix-community/disko",
+    "epic-games-launcher": "github:Hy4ri/epic-games-launcher-flake",
+    "flake-parts": "github:hercules-ci/flake-parts",
+    "git-hooks": "github:cachix/git-hooks.nix",
+    "helium": "github:oxcl/nix-flake-helium-browser",
+    "hjem": "github:feel-co/hjem",
+    "import-tree": "github:denful/import-tree",
+    "lanzaboote": "github:nix-community/lanzaboote",
+    "lix": "https://git.lix.systems/lix-project/lix/archive/main.tar.gz",
+    "mpv-reduce-stream-cache": "github:divout/mpv_reduce_stream_cache",
+    "nightcap-mac": "github:CoderDayton/nightcap-mac",
+    "nix-flatpak": "github:gmodena/nix-flatpak",
+    "nixos-ai-skill": "github:marceloeatworld/nixos-ai-skill",
+    "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable",
+    "nur-packages": "git+https://github.com/wspyams/nur-packages?ref=main",
+    "secrets": "git+https://github.com/wspyams/nix-secrets?ref=main",
+    "sls-steam": "github:AceSLS/SLSsteam"
+  },
+  "agenix": {
+    "type": "github",
+    "owner": "ryantm",
+    "repo": "agenix",
+    "rev": "4c96a48a8efe28498a55703ac1037c057f4fc3d8",
+    "narHash": "sha256-0xGoRdmvoED9Q3+8NYGhY4dJa0Nv3Vxowt8GBsd/06Q=",
+    "lastModified": 1796379311,
+    "public": true
+  },
+  "bot": {
+    "type": "git",
+    "url": "file:///home/yamil/bot",
+    "ref": "refs/heads/main",
+    "rev": "c0d76751bb5f6921ba9802e10f127d97d6acc526",
+    "narHash": "sha256-7GzHMsiGcNx9nGyJ9gnE14IKa3Dlii3yYUliLIqfWOE=",
+    "lastModified": 1798066279
+  },
+  "chaotic": {
+    "type": "github",
+    "owner": "chaotic-cx",
+    "repo": "nyx",
+    "rev": "3ac349eb6a990a9c09c8a4f720965dae3adb3ad5",
+    "narHash": "sha256-164l0L0jSjRdvtMxjlI5Jq0qDfks9+0XomzH0BXvfEs=",
+    "lastModified": 1797689875,
+    "public": true
+  },
+  "disko": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "disko",
+    "rev": "a4a30114d91417e1cb2e211418eb8a952cbfd760",
+    "narHash": "sha256-VIwO+hqaTPucB9gInsZNw3VCpLr+irPc+nq6IVZhpAc=",
+    "lastModified": 1797487853,
+    "public": true
+  },
+  "epic-games-launcher": {
+    "type": "github",
+    "owner": "Hy4ri",
+    "repo": "epic-games-launcher-flake",
+    "rev": "90cfb327a5d6673364bab9e1e29f21d2fb2ab976",
+    "narHash": "sha256-GRM8mUcR48tQZp03Hw7bUj3TYes75gnagw98sklae4g=",
+    "lastModified": 1797463241,
+    "public": true
+  },
+  "flake-parts": {
+    "type": "github",
+    "owner": "hercules-ci",
+    "repo": "flake-parts",
+    "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
+    "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
+    "lastModified": 1796169493,
+    "public": true
+  },
+  "git-hooks": {
+    "type": "github",
+    "owner": "cachix",
+    "repo": "git-hooks.nix",
+    "rev": "98ad280009bf252197b1ea9f47830b1792c48659",
+    "narHash": "sha256-qcyNjaO/v0malsq7dh6Q8xyRVg1Q5GuRKPokD8iQVCM=",
+    "lastModified": 1796777749,
+    "public": true
+  },
+  "helium": {
+    "type": "github",
+    "owner": "oxcl",
+    "repo": "nix-flake-helium-browser",
+    "rev": "9db24f88937943a467cf628b225264df0947555b",
+    "narHash": "sha256-gfy0WLkhKqyWZ35ar75zTik7xpjmbXxo1ZGZ1Xa2Rjk=",
+    "lastModified": 1797604894,
+    "public": true
+  },
+  "hjem": {
+    "type": "github",
+    "owner": "feel-co",
+    "repo": "hjem",
+    "rev": "c16b1c02a27e93e6102c2b4814c521bc5127c652",
+    "narHash": "sha256-Np6rVRWsKrhy4C3B97fC1Ru7dQ7I7QHRWbiB+uVxj60=",
+    "lastModified": 1797214812,
+    "public": true
+  },
+  "import-tree": {
+    "type": "github",
+    "owner": "denful",
+    "repo": "import-tree",
+    "rev": "eb1b52eaecc57f7c136d07ae8a93e724dfecac46",
+    "narHash": "sha256-ljEMTXP/rH0tOvDzc9gzwww6KcHRPRnEHzd9lK48V7s=",
+    "lastModified": 1788467110,
+    "public": true
+  },
+  "lanzaboote": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "lanzaboote",
+    "rev": "c1c5edd31802d181c8aa2c71588995d93425d650",
+    "narHash": "sha256-sr4Kfp6yaXUeyKL6n0Y8/ElcR3momIRC20HFc+LF22s=",
+    "lastModified": 1790423250,
+    "public": true,
+    "tag": "v1.2.0",
+    "version": "1.2.0"
+  },
+  "lix": {
+    "type": "tarball",
+    "url": "https://git.lix.systems/api/v1/repos/lix-project/lix/archive/6ed1557179f1e7903f71b20a20d13775b300a96c.tar.gz?rev=6ed1557179f1e7903f71b20a20d13775b300a96c",
+    "narHash": "sha256-FdX3a6ugC45qffxp0jbGqeABC36MgIj5VCZkj2mchlc=",
+    "lastModified": 1797699178
+  },
+  "mpv-reduce-stream-cache": {
+    "type": "github",
+    "owner": "divout",
+    "repo": "mpv_reduce_stream_cache",
+    "rev": "85ddbe54a5e537c1e99ae0face8dadd74bf60758",
+    "narHash": "sha256-FIBZq6dQKEESBzoYKbEKU9AQEaOSQM6iubZh4hSwDeQ=",
+    "lastModified": 1698892607,
+    "archive": {
+      "hash": "sha256-MhlGfurtIjR3eXtguYVbpqdBFJVd8ZP3RVPCKZwM8w0=",
+      "outHash": "sha256-ceTgY7DjMRUeMn+9EduD7bhDqQHT4bbrC7hZG6CvUL0="
+    },
+    "public": true
+  },
+  "nightcap-mac": {
+    "type": "github",
+    "owner": "CoderDayton",
+    "repo": "nightcap-mac",
+    "rev": "68ff1481868ea957ca8a69f7742793d9415ad7a8",
+    "narHash": "sha256-yJyJ4ypuuAodL3x6mJSrqF5aZk63GZ1p38TIaTboHJw=",
+    "lastModified": 1797995528,
+    "public": true
+  },
+  "nix-flatpak": {
+    "type": "github",
+    "owner": "gmodena",
+    "repo": "nix-flatpak",
+    "rev": "02656785ab214fa1c9655f1beaaf0269eeeec2ca",
+    "narHash": "sha256-f7Z4PmfnRxf7+37NN48ep+KsQauGtL5REE99pJtMNp8=",
+    "lastModified": 1791644268,
+    "public": true
+  },
+  "nixos-ai-skill": {
+    "type": "github",
+    "owner": "marceloeatworld",
+    "repo": "nixos-ai-skill",
+    "rev": "0fbf073dd62b2dc1ed8b460666674c433cefccb4",
+    "narHash": "sha256-18kJ/peJhn+Ssv5Kki5B7Nkl4f7QoZgHzPHx1nGpG64=",
+    "lastModified": 1798204555,
+    "archive": {
+      "hash": "sha256-pF9U5Wc/n/JRrYXn06ewnJCytQv1v5J6rcxmgkXLRN8=",
+      "outHash": "sha256-2cfmYjg1Po82dZ+sd/RxOIRiLNchQ3UbtrpUKTEYnOc="
+    },
+    "public": true
+  },
+  "nixpkgs": {
+    "type": "github",
+    "owner": "NixOS",
+    "repo": "nixpkgs",
+    "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+    "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+    "lastModified": 1797460341,
+    "public": true
+  },
+  "nur-packages": {
+    "type": "git",
+    "url": "https://github.com/wspyams/nur-packages",
+    "ref": "refs/heads/main",
+    "rev": "c19cf100f0a417be8278474eeca59786ae070d79",
+    "narHash": "sha256-pqQdOIfzV1i8SqjcRbHl5yw1D9E7SAp35vZixjcpa3E=",
+    "lastModified": 1798180655
+  },
+  "secrets": {
+    "type": "git",
+    "url": "https://github.com/wspyams/nix-secrets",
+    "ref": "refs/heads/main",
+    "rev": "07036282789ff0d491a5b0771682dc2d0779435d",
+    "narHash": "sha256-daPx9+P875KC8RaAKt+u2o9GO42I0ZAZKrXyJ9UlLaE=",
+    "lastModified": 1798220883
+  },
+  "sls-steam": {
+    "type": "github",
+    "owner": "AceSLS",
+    "repo": "SLSsteam",
+    "rev": "dc1da3b3c252146ebec2db036516dd6aa7e287d1",
+    "narHash": "sha256-vZYzcPN//40cMKd78L3z2M8gEulTFQ2FuNCUHG0Quh8=",
+    "lastModified": 1797531931,
+    "public": true
+  }
+}

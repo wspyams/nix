@@ -1,0 +1,84 @@
+# tack pins — https://docs.manic.systems/tack
+# Edit by hand or with `tack add` / `tack rm`; `tack update` relocks
+# pins.lock.json from this file. flake.nix imports ./.tack in place of
+# flake inputs, so this is the only list of dependencies.
+
+[shorturls]
+gh = "github:{path}"
+
+[all_follow]
+nixpkgs = ["nixpkgs", "nixpkgs-lib"]
+
+[inputs.nixpkgs]
+url = "gh:NixOS/nixpkgs/nixos-unstable"
+
+[inputs.flake-parts]
+url = "gh:hercules-ci/flake-parts"
+
+[inputs.import-tree]
+url = "gh:denful/import-tree"
+
+[inputs.lix]
+url = "https://git.lix.systems/lix-project/lix/archive/main.tar.gz"
+
+[inputs.disko]
+url = "gh:nix-community/disko"
+
+[inputs.lanzaboote]
+url = "gh:nix-community/lanzaboote"
+tag = "v{version}"
+
+[inputs.chaotic]
+url = "gh:chaotic-cx/nyx/nyxpkgs-unstable"
+exclude_follow = ["nixpkgs"]
+frozen = "3ac349eb6a990a9c09c8a4f720965dae3adb3ad5"
+
+[inputs.agenix]
+url = "gh:ryantm/agenix/feature/post-quantum-age"
+
+[inputs.helium]
+url = "gh:oxcl/nix-flake-helium-browser"
+
+[inputs.hjem]
+url = "gh:feel-co/hjem"
+
+[inputs.epic-games-launcher]
+url = "gh:Hy4ri/epic-games-launcher-flake"
+frozen = "90cfb327a5d6673364bab9e1e29f21d2fb2ab976"
+
+[inputs.nix-flatpak]
+url = "gh:gmodena/nix-flatpak"
+
+[inputs.sls-steam]
+url = "gh:AceSLS/SLSsteam"
+
+[inputs.bot]
+url = "git+file:///home/yamil/bot?ref=main"
+exclude_follow = ["nixpkgs"]
+
+[inputs.mpv-reduce-stream-cache]
+url = "gh:divout/mpv_reduce_stream_cache"
+type = "fetch"
+
+[inputs.git-hooks]
+url = "gh:cachix/git-hooks.nix"
+
+[inputs.secrets]
+url = "git+https://github.com/wspyams/nix-secrets?ref=main"
+type = "fetch"
+
+[inputs.nightcap-mac]
+url = "gh:CoderDayton/nightcap-mac"
+
+[inputs.nightcap-mac.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.nur-packages]
+url = "git+https://github.com/wspyams/nur-packages?ref=main"
+
+[inputs.nur-packages.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.nixos-ai-skill]
+url = "gh:marceloeatworld/nixos-ai-skill"
+type = "fetch"

@@ -1,0 +1,9 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Chatterino hotkeys, not API keys"
+condition = "AND"
+paths = ['''^modules/desktop/apps/chatterino/settings\.json$''']
+regexTarget = "line"
+regexes = ['''"keySequence":''']
