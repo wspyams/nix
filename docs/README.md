@@ -37,7 +37,7 @@ The overview of the repo is the [README](../README.md) at its root. What concern
   - [testing.md](../hardening/testing.md): what to try after a switch.
   - [rejected.md](../hardening/rejected.md): what was left out, and why.
 - [infra/](../infra/README.md): what is outside NixOS, as OpenTofu code.
-  - [cloudflare/dns/](../infra/cloudflare/dns/README.md): the DNS record of the firehose.
+  - [cloudflare/dns/](../infra/cloudflare/dns/README.md): DNS records of the server.
 
 ## For agents and whoever maintains them
 
