@@ -1,0 +1,8 @@
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+[private]
+default:
+    @just --justfile {{ justfile() }} --list --unsorted
+
+iso host="home":
+    nix build -L -o ../result .#{{ host }}

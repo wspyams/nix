@@ -11,6 +11,7 @@ let
     lib.concatMap inputs.import-tree.leaves [
       ./x86_64-linux
       ../vars
+      ../nixos-installer
     ]
   );
 in
