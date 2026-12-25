@@ -4,12 +4,12 @@ variable "zone" {
 }
 
 variable "server_address" {
-  description = "Public address of the firehose."
+  description = "Public address of the server."
   type        = string
 }
 
 locals {
-  names = toset(["firehose"])
+  names = toset(["api", "firehose"])
 
   found = {
     for name in local.names :
