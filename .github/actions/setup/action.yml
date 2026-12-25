@@ -6,7 +6,10 @@ inputs:
     description: Read-only deploy key of wspyams/nix-secrets
     required: true
   fresnel-token:
-    description: GitHub token that can read MercuryWorkshop/fresnel and wspyams/nur-packages
+    description: GitHub token that can read MercuryWorkshop/fresnel
+    default: ""
+  nur-packages-token:
+    description: GitHub token that can read wspyams/nur-packages
     default: ""
 
 runs:
@@ -23,6 +26,7 @@ runs:
       env:
         DEPLOY_KEY: ${{ inputs.secrets-deploy-key }}
         FRESNEL_TOKEN: ${{ inputs.fresnel-token }}
+        NUR_PACKAGES_TOKEN: ${{ inputs.nur-packages-token }}
       run: |
         install -d -m 700 ~/.ssh
         (umask 077; printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/nix-secrets)
@@ -33,6 +37,8 @@ runs:
         if [[ -n $FRESNEL_TOKEN ]]; then
           git config --global url."https://x-access-token:$FRESNEL_TOKEN@github.com/MercuryWorkshop/".insteadOf \
             "https://github.com/MercuryWorkshop/"
-          git config --global url."https://x-access-token:$FRESNEL_TOKEN@github.com/wspyams/nur-packages".insteadOf \
+        fi
+        if [[ -n $NUR_PACKAGES_TOKEN ]]; then
+          git config --global url."https://x-access-token:$NUR_PACKAGES_TOKEN@github.com/wspyams/nur-packages".insteadOf \
             "https://github.com/wspyams/nur-packages"
         fi

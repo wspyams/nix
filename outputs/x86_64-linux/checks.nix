@@ -8,6 +8,8 @@ in
     { pkgs, ... }:
     {
       checks = {
+        nixpaks = pkgs.linkFarm "nixpaks" nixosConfigurations.home.pkgs.nixpaks;
+
         niri-config =
           nixosConfigurations.home.config.hjem.users.${user}.xdg.config.files."niri/config.kdl".source;
 

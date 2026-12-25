@@ -44,41 +44,40 @@ jobs:
       matrix:
         host: [installer, home, home-eac]
     env:
-      # home and home-eac read Fresnel's source, which is private
-      SKIP: ${{ matrix.host != 'installer' && secrets.FRESNEL_TOKEN == '' }}
+      # home and home-eac read Fresnel's source and nur-packages, which are private
+      MISSING: ${{ matrix.host != 'installer' && (secrets.FRESNEL_TOKEN == '' || secrets.NUR_PACKAGES_TOKEN == '') }}
     steps:
-      - if: env.SKIP == 'true'
-        run: echo "::warning::${{ matrix.host }} was NOT evaluated, because the FRESNEL_TOKEN secret is not set (docs/development.md → CI)"
-      - if: env.SKIP != 'true'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - if: env.SKIP != 'true'
-        uses: ./.github/actions/setup
+      - if: env.MISSING == 'true'
+        run: |
+          echo "::error::${{ matrix.host }} cannot be checked without the secrets FRESNEL_TOKEN and NUR_PACKAGES_TOKEN (docs/development.md → CI)"
+          exit 1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
         with:
           secrets-deploy-key: ${{ secrets.NIX_SECRETS_DEPLOY_KEY }}
           fresnel-token: ${{ secrets.FRESNEL_TOKEN }}
-      - if: env.SKIP != 'true'
-        run: nix eval --raw .#nixosConfigurations.${{ matrix.host }}.config.system.build.toplevel.drvPath
-      - if: env.SKIP != 'true' && matrix.host == 'home'
+          nur-packages-token: ${{ secrets.NUR_PACKAGES_TOKEN }}
+      - run: nix eval --raw .#nixosConfigurations.${{ matrix.host }}.config.system.build.toplevel.drvPath
+      - if: matrix.host == 'home'
         run: nix build -L --no-link .#checks.x86_64-linux.niri-config .#checks.x86_64-linux.noctalia-config
+      - if: matrix.host == 'home'
+        run: nix build -L --no-link .#checks.x86_64-linux.nixpaks
 
   cloud:
     runs-on: ubuntu-latest
     env:
-      SKIP: ${{ secrets.FIREHOSE_DEPLOY_KEY == '' }}
+      MISSING: ${{ secrets.FIREHOSE_DEPLOY_KEY == '' }}
     steps:
-      - if: env.SKIP == 'true'
-        run: echo "::warning::cloud was NOT evaluated, because the FIREHOSE_DEPLOY_KEY secret is not set (docs/development.md → CI)"
-      - if: env.SKIP != 'true'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - if: env.SKIP != 'true'
-        uses: ./.github/actions/setup
+      - if: env.MISSING == 'true'
+        run: |
+          echo "::error::cloud cannot be checked without the secret FIREHOSE_DEPLOY_KEY (docs/development.md → CI)"
+          exit 1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
         with:
           secrets-deploy-key: ${{ secrets.NIX_SECRETS_DEPLOY_KEY }}
-      - if: env.SKIP != 'true'
-        uses: ./.github/actions/clone-firehose
+      - uses: ./.github/actions/clone-firehose
         with:
           deploy-key: ${{ secrets.FIREHOSE_DEPLOY_KEY }}
-      - if: env.SKIP != 'true'
-        run: nix eval --raw .#nixosConfigurations.cloud.config.system.build.toplevel.drvPath
-      - if: env.SKIP != 'true'
-        run: nix eval --raw .#nixosConfigurations.cloud-installer.config.system.build.isoImage.drvPath
+      - run: nix eval --raw .#nixosConfigurations.cloud.config.system.build.toplevel.drvPath
+      - run: nix eval --raw .#nixosConfigurations.cloud-installer.config.system.build.isoImage.drvPath

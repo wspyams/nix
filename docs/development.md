@@ -118,7 +118,7 @@ nix build .#nixosConfigurations.firehose-vm-test.config.system.build.vm
 The remote is [wspyams/nix](https://github.com/wspyams/nix).
 
 - **[ci](../.github/workflows/ci.yml)** — on every push and pull request: the hooks, the secrets pin, and evaluation of
-  `installer`, `home`, `home-eac`, `cloud` and `cloud-installer`. It never deploys. The
+  `installer`, `home`, `home-eac`, `cloud` and `cloud-installer`. It builds the sandboxed apps, but no whole system. It never deploys. The
   `bot` pin is a path on the desktop, so CI clones it to that path with [`clone-firehose`](../.github/actions/clone-firehose/action.yml): push `~/bot`
   before you push a new `bot` pin.
 - **[update](../.github/workflows/update.yml)** — every Friday: bumps the pins (except `bot`, `secrets` and frozen ones),
@@ -136,5 +136,6 @@ Settings on GitHub (Settings → Secrets and variables → Actions):
 | Name                     | Kind     | What it is                                                             |
 | ------------------------ | -------- | ---------------------------------------------------------------------- |
 | `NIX_SECRETS_DEPLOY_KEY` | secret   | read-only deploy key of nix-secrets                                    |
-| `FIREHOSE_DEPLOY_KEY`         | secret   | read-only deploy key of wspyams/bot; without it `cloud` is skipped   |
-| `FRESNEL_TOKEN`          | secret   | token that can read MercuryWorkshop/fresnel and wspyams/nur-packages; without it `home` is skipped |
+| `FIREHOSE_DEPLOY_KEY`         | secret   | read-only deploy key of wspyams/bot; without it `cloud` fails   |
+| `FRESNEL_TOKEN`          | secret   | fine-grained token of MercuryWorkshop that can read the contents of `fresnel`; without it `home` and `home-eac` fail |
+| `NUR_PACKAGES_TOKEN`     | secret   | fine-grained token of wspyams that can read the contents of `nur-packages`; without it `home` and `home-eac` fail |
