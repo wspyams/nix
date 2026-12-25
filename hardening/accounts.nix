@@ -5,7 +5,7 @@ in
 {
   options.hardening.declarativeUsers = lib.mkEnableOption ''
     passwords that come only from this configuration, with root's locked.
-    Read hardening/off-by-default.md first: booting an older generation does not undo a lockout'';
+    Read docs/hardening/off-by-default.md first: booting an older generation does not undo a lockout'';
 
   config = lib.mkMerge [
     {

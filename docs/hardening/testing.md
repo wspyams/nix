@@ -13,11 +13,11 @@ that is already loaded stays loaded.
 | Screen sharing   | Share a window from Discord and from Helium                                                                | `restrictIoUring`                                             |
 | Input method     | None is configured. Check that dead keys and the `us` layout still type in one app                         | Nothing here touches it                                       |
 | Games            | Steam native, Proton, Heroic, osu!, Sober; one game with a controller plugged in while running             | `usbguard`, `lockKernelModules`, `restrictIoUring`            |
-| Easy Anti-Cheat  | Boot the EAC entry ([modules/eac](../modules/eac/README.md)), start Fortnite; `cat /sys/kernel/security/lsm` still ends in `bpf`            | Sysctls in [`kernel.nix`](kernel.nix). The kernel command line is unchanged |
+| Easy Anti-Cheat  | Boot the EAC entry ([eac.md](../eac.md)), start Fortnite; `cat /sys/kernel/security/lsm` still ends in `bpf`            | Sysctls in [`kernel.nix`](../../hardening/kernel.nix). The kernel command line is unchanged |
 | Docker           | `docker run --rm hello-world`; `sudo docker ps -a`; the bot's compose stack; `docker run --rm --device nvidia.com/gpu=all ubuntu nvidia-smi` | Rootless daemon (`journalctl --user -u docker`), loopback publishing |
 | Fresnel          | A sandboxed agent session; the Android client over the tailnet                                             | `internetBlockedPorts` if the client uses the public address  |
 | Sunshine         | Pair and stream with Moonlight, with keyboard, mouse and controller                                        | `internetBlockedPorts` if the client is not on the tailnet    |
-| OpenRGB          | Devices listed, a colour change applies, the profile survives a reboot                                     | The sandbox in [`openrgb.nix`](openrgb.nix)                                  |
+| OpenRGB          | Devices listed, a colour change applies, the profile survives a reboot                                     | The sandbox in [`openrgb.nix`](../../hardening/openrgb.nix)                                  |
 | Tailscale routes | Reach a host behind an accepted route                                                                      | Forwarding policy (this machine is only a client)             |
 | Debuggers        | `gdb` on a new process                                                                                     | Nothing here touches it; attaching already needed sudo        |
 | `just vps`       | `nix build .#nixosConfigurations.cloud.config.system.build.toplevel` as yourself, then the deploy       | `nix.settings.allowed-users`                                  |

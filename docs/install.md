@@ -78,7 +78,7 @@ reboot
 
 After rebooting, `bootctl status` should report `Secure Boot: enabled (user)`.
 
-Enrolling keys again drops the one that Easy Anti-Cheat needs: [modules/eac](../modules/eac/README.md) says how to put it back.
+Enrolling keys again drops the one that Easy Anti-Cheat needs: [eac.md](eac.md) says how to put it back.
 
 ## Tailscale (Headscale)
 

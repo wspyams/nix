@@ -16,7 +16,7 @@ row for each kind of failure, the most expensive first. Nothing from the session
 | ------- | ----- | ---- | ------------------- | ------------- |
 ```
 
-"Rule that covers it" is the important column. If there is one and it was ignored, see [Changing the rules](../README.md#changing-the-rules). A case that can be
+"Rule that covers it" is the important column. If there is one and it was ignored, see [Changing the rules](README.md#changing-the-rules). A case that can be
 replayed becomes a [scenario](scenarios.md).
 
 ## Entries
