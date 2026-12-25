@@ -51,9 +51,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "disko",
-    "rev": "a4a30114d91417e1cb2e211418eb8a952cbfd760",
-    "narHash": "sha256-VIwO+hqaTPucB9gInsZNw3VCpLr+irPc+nq6IVZhpAc=",
-    "lastModified": 1797487853,
+    "rev": "2e99380b326b8007a24c3ab27551a9de8c652e1c",
+    "narHash": "sha256-XwF3dhY89Ztg4EbR8qpMmMKSh+DkQxdv7xvbB/QtM/w=",
+    "lastModified": 1797949780,
     "public": true
   },
   "epic-games-launcher": {
@@ -96,9 +96,9 @@
     "type": "github",
     "owner": "feel-co",
     "repo": "hjem",
-    "rev": "c16b1c02a27e93e6102c2b4814c521bc5127c652",
-    "narHash": "sha256-Np6rVRWsKrhy4C3B97fC1Ru7dQ7I7QHRWbiB+uVxj60=",
-    "lastModified": 1797214812,
+    "rev": "30de372598c69d4e9e60d8dc475b94ade5374f6d",
+    "narHash": "sha256-olKRa9I/qbBn7Al2xLxLUNc4Bv+vYikOXwHlxkswUTw=",
+    "lastModified": 1797908924,
     "public": true
   },
   "import-tree": {
@@ -123,9 +123,9 @@
   },
   "lix": {
     "type": "tarball",
-    "url": "https://git.lix.systems/api/v1/repos/lix-project/lix/archive/6ed1557179f1e7903f71b20a20d13775b300a96c.tar.gz?rev=6ed1557179f1e7903f71b20a20d13775b300a96c",
-    "narHash": "sha256-FdX3a6ugC45qffxp0jbGqeABC36MgIj5VCZkj2mchlc=",
-    "lastModified": 1797699178
+    "url": "https://git.lix.systems/api/v1/repos/lix-project/lix/archive/0553241dccd27617a80c7f0a963703c83d17fe2f.tar.gz?rev=0553241dccd27617a80c7f0a963703c83d17fe2f",
+    "narHash": "sha256-748KwviTnpmxWaHrEs+N9W6OW8Bt8cCz9Ft6r8/xxPw=",
+    "lastModified": 1798071359
   },
   "mpv-reduce-stream-cache": {
     "type": "github",
@@ -144,9 +144,9 @@
     "type": "github",
     "owner": "CoderDayton",
     "repo": "nightcap-mac",
-    "rev": "68ff1481868ea957ca8a69f7742793d9415ad7a8",
-    "narHash": "sha256-yJyJ4ypuuAodL3x6mJSrqF5aZk63GZ1p38TIaTboHJw=",
-    "lastModified": 1797995528,
+    "rev": "68a50c7189c282041e02aad6c27f7ce104e5dc1d",
+    "narHash": "sha256-bFR4E/orfyDYUbDqRF3DNOjf/ZeyAiymlrUHNTe3KSM=",
+    "lastModified": 1798204932,
     "public": true
   },
   "nix-flatpak": {
@@ -175,9 +175,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
-    "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
-    "lastModified": 1797460341,
+    "rev": "cdaea047fcab9e534ffff5011e32872ec500665d",
+    "narHash": "sha256-2rvXFYkA23euPm2t5DRYd3QPDFRqZ29gRciOCJCUpuU=",
+    "lastModified": 1798133650,
     "public": true
   },
   "nur-packages": {
@@ -200,9 +200,9 @@
     "type": "github",
     "owner": "AceSLS",
     "repo": "SLSsteam",
-    "rev": "dc1da3b3c252146ebec2db036516dd6aa7e287d1",
-    "narHash": "sha256-vZYzcPN//40cMKd78L3z2M8gEulTFQ2FuNCUHG0Quh8=",
-    "lastModified": 1797531931,
+    "rev": "8794b5221d9144130e1e9c190affc44c3e7e1ed2",
+    "narHash": "sha256-YcbmEiujGBW+42uT8Ue2nO2pQxTsheO1f07/kyoN7yw=",
+    "lastModified": 1798017138,
     "public": true
   }
 }
