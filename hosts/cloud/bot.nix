@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   myvars,
   pkgs,
@@ -7,6 +8,7 @@
 let
   server = myvars.servers.cloud;
   inherit (myvars.private.cloud) notice;
+  inherit (config.services.botStack) apiDomain;
 in
 {
   # chat_minute is partitioned by day in the server's time zone.
@@ -17,15 +19,13 @@ in
   services.botStack = {
     stream = {
       enable = true;
-      domain = "firehose.yamil.sh";
       workers = 3;
       relay = true;
       settings = {
-        migrateFrom = [ "firehose.yamil.sh" ];
-        migrateTo = "wss://api.yamil.sh/firehose?jsonBasic=true";
         noticeIps = notice.ips;
         noticeText = notice.text;
       };
+      environment.BOT_EDGE_PUBLIC_URL = "https://${apiDomain}";
       upstreams = map (p: "http://127.0.0.1:${toString p}") (lib.range 9500 9507);
       uplink.ports = [
         19404
@@ -94,6 +94,13 @@ in
     apiDomain = "api.yamil.sh";
     feed.enable = false;
   };
+
+  services.caddy.virtualHosts."firehose.yamil.sh".extraConfig = ''
+    respond "firehose.yamil.sh is retired. Connect to wss://${apiDomain}/firehose?jsonBasic=true" 410
+  '';
+  # Only set by the bot's module for a stream with a domain of its own.
+  systemd.services.caddy.serviceConfig.LimitNOFILE = 1048576;
+
   systemd.services.bot-gateway-discord.restartIfChanged = false;
   systemd.services.bot-gateway-twitch.restartIfChanged = false;
   services.bot.gatewayDiscord = {

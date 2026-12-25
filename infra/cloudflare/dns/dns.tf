@@ -9,7 +9,7 @@ variable "server_address" {
 }
 
 locals {
-  names = toset(["api", "firehose"])
+  names = toset(["api"])
 
   found = {
     for name in local.names :

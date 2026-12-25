@@ -6,7 +6,7 @@ What exists outside NixOS, as [OpenTofu](https://opentofu.org) code. One folder 
 infra/
 ├── flake.nix          OpenTofu with the providers, from the main flake's nixpkgs
 └── cloudflare/
-    └── dns/           api.yamil.sh, firehose.yamil.sh
+    └── dns/           api.yamil.sh
 ```
 
 ```sh
@@ -20,7 +20,7 @@ Running `run.sh` can change the live service. Credentials come from environment 
 
 ## DNS on Cloudflare
 
-Managed here: the A records of `api.yamil.sh` and `firehose.yamil.sh`, with the public address of `cloud` from [`vars/servers.nix`](../vars/servers.nix).
+Managed here: the A record of `api.yamil.sh`, with the public address of `cloud` from [`vars/servers.nix`](../vars/servers.nix).
 
 Not managed here: every other record of the zone. They are never changed or deleted.
 
@@ -31,7 +31,7 @@ Not managed here: every other record of the zone. They are never changed or dele
 It reads a Cloudflare API token from the variable `CLOUDFLARE_API_TOKEN`. The code reads the zone and its records, and creates or changes records, so the
 token needs those rights for this one zone and no others.
 
-A record that exists already is taken over. The first run must say `2 to import, 0 to add` and `0 to destroy`.
+A record that exists already is taken over. The first run must say `1 to import, 0 to add` and `0 to destroy`.
 
-- **Risk:** a wrong address takes both down until it is corrected. Every other record is left alone.
+- **Risk:** a wrong address takes the API and the firehose down until it is corrected. Every other record is left alone.
 - **Rollback:** correct `dns.tf` or the address and run it again.
