@@ -32,7 +32,7 @@ The overview of the repo is the [README](../README.md) at its root. What concern
 - [modules.md](modules.md): how a file becomes part of a machine, where a new one goes, the switches, the watchdog.
 - [eac.md](eac.md): the second boot entry for Easy Anti-Cheat.
 - [infra.md](infra.md): what is outside NixOS, as OpenTofu code, such as the DNS records of the server.
-- [hardening/](hardening/README.md): the desktop's hardening: open ports, every control with its check and rollback.
+- [hardening/](hardening/README.md): the desktop's hardening: sandboxed apps, open ports, every control with its check and rollback.
   - [off-by-default.md](hardening/off-by-default.md): stronger controls that could lock you out.
   - [testing.md](hardening/testing.md): what to try after a switch.
   - [rejected.md](hardening/rejected.md): what was left out, and why.

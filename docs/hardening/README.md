@@ -17,6 +17,42 @@ that are off until a host turns them on.
 without `hardening/`. It has no GPU, no real USB or I2C devices, no Tailscale and no desktop session, so the
 [breakage tests](testing.md) are still yours to run.
 
+## Sandboxed apps
+
+[`nixpaks/`](../../hardening/nixpaks) wraps apps that handle files, pages or messages from strangers with [nixpak](https://github.com/nixpak/nixpak)
+(bubblewrap). Each one sees only the folders below, the GPU and the display. SSH keys, agenix secrets and the data of other apps are out of reach. So is
+`127.0.0.1` on this machine, except for Helium and Discord.
+
+| App | Network | Can write | Can read | Desktop access |
+| --- | --- | --- | --- | --- |
+| Helium | Yes, with `127.0.0.1` | Its profile and cache, `~/Downloads` | `~/Documents`, `~/Pictures`, `~/Videos` | Audio, screen sharing, links, notifications, media keys, KeePassXC, security keys |
+| Discord Phoenix | Yes, with `127.0.0.1` | `~/.local/share`, `~/.local/state` and `~/.cache`, only `discord-phoenix` in each, `~/Downloads` | `~/Pictures`, `~/Videos` | Audio, screen sharing, links, notifications, tray |
+| OBS | Yes | `~/.config/obs-studio`, `~/Videos` | `~/Pictures` | Audio, PipeWire, screen capture, tray |
+| Steam | Yes | `~/.local/share/Steam`, `~/.steam`, `~/.config/SLSsteam`, `~/.config/unity3d` | | Audio, X11, controllers, links, tray |
+| Heroic | Yes | `~/.config/heroic`, `~/.local/share/umu`, `~/Games/Heroic` | | Audio, X11, controllers, links, tray |
+| mpv | Yes | `~/Videos` | `~/Documents`, `~/Downloads`, `~/Music`, `~/Pictures`, `/mnt` | Audio |
+| imv | No | Nothing | All of `~`, `/mnt` | None |
+
+Helium, Discord and OBS also get files picked in the file chooser. Files dragged in from a folder they cannot read do not arrive.
+
+- **Own home:** for OBS, Steam and Heroic everything else in `~` is `~/.var/app/<app ID>`. A game that saves somewhere not listed above saves there, and
+  does not find a save from before in the real `~`: move it, or add its folder to the policy.
+- **OBS:** record to `~/Videos`. A recording path of `~` ends up in `~/.var/app/com.obsproject.Studio`.
+- **Discord:** Rich Presence works for games that send it. Discord cannot see processes, so it does not detect other games by itself. It keeps its login
+  in its own data folder, not in the keyring.
+- **Games:** raw access, for gyro and touchpad, only to controllers of Sony, Nintendo and Valve. No Steam Input virtual controller, which needs
+  `/dev/uinput`. Installing to another folder needs that folder in the policy.
+- **mpv:** cannot open a file from anywhere else, `/tmp` included. Its screenshots go to `~/Videos/screenshots`.
+- **Helium:** the key of its cookies comes from the Secret portal, which gives each app only its own. Helium without the sandbox cannot read these
+  cookies, so a roll back logs you out.
+
+The device folders in `/dev` and Discord's socket for games are made at boot and login. Reboot after the switch that brings them.
+
+Roll back one app: `pkgs.nixpaks.<app>` back to `pkgs.<app>` in its module, for Helium remove the `package` line, and for OBS use `programs.obs-studio`. Settings
+and profiles are the same either way, except for the cookies of Helium.
+
+Another app: a policy next to the others, a line in [`default.nix`](../../hardening/nixpaks/default.nix), and `pkgs.nixpaks.<app>` in its module.
+
 ## Sunshine
 
 [`sunshine.nix`](../../modules/desktop/networking/sunshine.nix) adds two limits that hold on the tailnet too:
@@ -60,5 +96,5 @@ Reboot after the switch that brings rootless Docker: the old session keeps the `
   only, SysRq limited to sync, SYN cookies, no source routing, zeroed allocations, randomized kernel stack offsets. The
   kernel of `home-eac` lacks the `dmesg` limit and the zeroed allocations.
 - FireWire modules and the ax25, netrom, rose, x25 and rds protocols are blacklisted by nixpkgs.
-- Flatpak (Sober), browser and Steam sandboxes, all of which need unprivileged user namespaces.
+- Flatpak (Sober) and the sandboxes that Helium, Discord and Steam bring themselves, all of which need unprivileged user namespaces.
 - On `home-eac` only: kernel lockdown, enforced module signatures, no kexec.

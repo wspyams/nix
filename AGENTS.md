@@ -23,7 +23,7 @@ NixOS flake for the desktop (`home`, and `home-eac` with another kernel), the se
   `eac/` and the files next to the folders do nothing until imported by name.
 - A role imports every `.nix` file in its folder, and every subfolder with a `default.nix` (`mylib.scanPaths`). **A new file there is active
   at once on every host of the role.** What only one machine needs goes in `hosts/<machine>/`.
-- `hardening/`: the desktop's hardening, one file per subject.
+- `hardening/`: the desktop's hardening, one file per subject. `nixpaks/` has the sandboxed apps, used as `pkgs.nixpaks.<app>`.
 - `vars/`: values that more than one file needs, as typed options: user and paths (`identity.nix`), monitors
   (`displays.nix`), the server's addresses and public keys (`servers.nix`, with the values from `private.nix` in `nix-secrets`). Do not hardcode them.
 - Modules get `inputs`, `mylib` (`lib/`) and `myvars` (`vars/`) as arguments. Options of our own go under `modules.*`.

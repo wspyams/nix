@@ -16,6 +16,7 @@
     "nightcap-mac": "github:CoderDayton/nightcap-mac",
     "nix-flatpak": "github:gmodena/nix-flatpak",
     "nixos-ai-skill": "github:marceloeatworld/nixos-ai-skill",
+    "nixpak": "github:nixpak/nixpak",
     "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable",
     "nur-packages": "git+https://github.com/wspyams/nur-packages?ref=main",
     "secrets": "git+https://github.com/wspyams/nix-secrets?ref=main",
@@ -168,6 +169,19 @@
     "archive": {
       "hash": "sha256-pF9U5Wc/n/JRrYXn06ewnJCytQv1v5J6rcxmgkXLRN8=",
       "outHash": "sha256-2cfmYjg1Po82dZ+sd/RxOIRiLNchQ3UbtrpUKTEYnOc="
+    },
+    "public": true
+  },
+  "nixpak": {
+    "type": "github",
+    "owner": "nixpak",
+    "repo": "nixpak",
+    "rev": "96ed60e76e8f78fffc5a3e9db1309a92f72c1615",
+    "narHash": "sha256-ngGQ33dW3WzLp4+Is/d2sB12fackjQ9JIYeE/QMjq08=",
+    "lastModified": 1798079092,
+    "archive": {
+      "hash": "sha256-9GM25Yop2uJdQ6Ensb5NJlFN1fORCYzZOr8VKmPL3uE=",
+      "outHash": "sha256-PpHFGR+7dbit9QYTgNfOARTdX/ulmI/jcu5nDb2n3oE="
     },
     "public": true
   },

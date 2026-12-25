@@ -17,7 +17,7 @@ in
       protontricks.enable = true;
       extraCompatPackages = [ pkgs.proton-ge-bin ];
 
-      package = pkgs.steam.override {
+      package = pkgs.nixpaks.steam.override {
         extraEnv = {
           LD_AUDIT = "${slssteam}/SLSsteam.so";
         };
