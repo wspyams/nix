@@ -1,0 +1,17 @@
+# DNS on Cloudflare
+
+Managed here: the A record of `firehose.yamil.sh`, with the public address of `cloud` from [`vars/servers.nix`](../../../vars/servers.nix).
+
+Not managed here: every other record of the zone. They are never changed or deleted.
+
+- [`main.tf`](main.tf): the provider.
+- [`dns.tf`](dns.tf): the records. Another name for the server is one more word in `names`.
+- [`run.sh`](run.sh): shows the changes and applies them after a `yes`.
+
+It reads a Cloudflare API token from the variable `CLOUDFLARE_API_TOKEN`. The code reads the zone and its records, and creates or changes records, so the
+token needs those rights for this one zone and no others.
+
+A record that exists already is taken over. The first run must say `1 to import, 0 to add` and `0 to destroy`.
+
+- **Risk:** a wrong address takes the firehose down until it is corrected. Every other record is left alone.
+- **Rollback:** correct `dns.tf` or the address and run it again.

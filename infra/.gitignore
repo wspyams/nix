@@ -1,0 +1,11 @@
+**/.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfvars
+*.tfvars.json
+*tfplan*
+
+# The provider comes from nixpkgs (flake.nix), so its hash changes with the pin.
+.terraform.lock.hcl
