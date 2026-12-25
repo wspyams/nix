@@ -82,3 +82,7 @@ nixpkgs = "nixpkgs"
 [inputs.nixos-ai-skill]
 url = "gh:marceloeatworld/nixos-ai-skill"
 type = "fetch"
+
+[inputs.nixpak]
+url = "gh:nixpak/nixpak"
+type = "fetch"

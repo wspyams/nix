@@ -6,8 +6,8 @@ EAC v2 only accepts a boot chain that firmware verified with the **CachyOS EAC
 CA**, and it rejects UKIs (the kernel would be re-signed with your key).
 [lanzaboote](https://github.com/nix-community/lanzaboote) always installs UKIs signed with `/var/lib/sbctl`, so it can never
 pass EAC. There is therefore a second system,
-`home-eac`, built around CachyOS's signed kernel ([`kernel.nix`](kernel.nix)). In `home`,
-[`boot-entry.nix`](boot-entry.nix) keeps its plain kernel + initrd on the ESP next to a
+`home-eac`, built around CachyOS's signed kernel ([`kernel.nix`](../modules/eac/kernel.nix)). In `home`,
+[`boot-entry.nix`](../modules/eac/boot-entry.nix) keeps its plain kernel + initrd on the ESP next to a
 CachyOS-signed systemd-boot with its own firmware entry. The normal lanzaboote
 entry stays the default; you only boot EAC on demand.
 
@@ -57,7 +57,7 @@ Notes:
   the `VK_NV_raw_access_chains` device extension. The EAC system sets
   `VKD3D_DISABLE_EXTENSIONS=VK_NV_raw_access_chains` for the whole session.
 - The launcher itself comes from the separate `epic-games-launcher` pin
-  (Hy4ri's repackage of Epic's daily `.deb`). The pin is [frozen](../../docs/workarounds.md):
+  (Hy4ri's repackage of Epic's daily `.deb`). The pin is [frozen](workarounds.md):
   `tack update epic-games-launcher` moves it to what Epic currently ships.
 - `module.sig_enforce=1` means DKMS/out-of-tree modules do not load. The
   config only uses in-tree modules plus Chaotic's signed NVIDIA open modules.

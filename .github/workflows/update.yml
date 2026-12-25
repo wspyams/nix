@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
-      HAVE_FRESNEL: ${{ secrets.FRESNEL_TOKEN != '' }}
+      HAVE_FRESNEL: ${{ secrets.FRESNEL_TOKEN != '' && secrets.NUR_PACKAGES_TOKEN != '' }}
       HAVE_FIREHOSE_KEY: ${{ secrets.FIREHOSE_DEPLOY_KEY != '' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -25,6 +25,7 @@ jobs:
         with:
           secrets-deploy-key: ${{ secrets.NIX_SECRETS_DEPLOY_KEY }}
           fresnel-token: ${{ secrets.FRESNEL_TOKEN }}
+          nur-packages-token: ${{ secrets.NUR_PACKAGES_TOKEN }}
 
       # May fail (an unpushed ~/bot, a revoked key): the desktop still gets its update, and the pull
       # request says that the server was not checked.

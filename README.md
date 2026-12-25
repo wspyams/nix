@@ -3,7 +3,7 @@
 Here lies my NixOS configuration for all of my devices.
 
 **[All documents](docs/README.md)** · [Install](docs/install.md) · [Develop](docs/development.md) · [Keybinds](docs/keybinds.md) ·
-[Hardening](hardening/README.md) · [Agents](agents/README.md)
+[Hardening](docs/hardening/README.md) · [Agents](docs/agents/README.md)
 
 > [!NOTE]
 > This is built for my hardware and needs private repos to evaluate.
@@ -13,7 +13,7 @@ Here lies my NixOS configuration for all of my devices.
 | Machine | What it is |
 | --- | --- |
 | [`home`](outputs/x86_64-linux/home.nix) | Desktop for work and games |
-| [`home-eac`](modules/eac/kernel.nix) | The same desktop with a kernel that [Easy Anti-Cheat](modules/eac/README.md) accepts, as a second boot entry |
+| [`home-eac`](modules/eac/kernel.nix) | The same desktop with a kernel that [Easy Anti-Cheat](docs/eac.md) accepts, as a second boot entry |
 | [`cloud`](hosts/cloud) | VPS that runs the [firehose](modules/firehose.nix) |
 | [`installer`, `cloud-installer`](nixos-installer) | Live ISOs with this repo on them |
 
@@ -31,7 +31,7 @@ The first hyperlink goes to the project, the second one to how it is set up here
 | **Secure Boot** | [lanzaboote](https://github.com/nix-community/lanzaboote) → [config](modules/desktop/system/boot.nix), [setup](docs/install.md#secure-boot-lanzaboote) |
 | **Secrets** | [agenix](https://github.com/ryantm/agenix), with the files in a private repo → [guide](docs/secrets.md) |
 | **Home files** | [hjem](https://github.com/feel-co/hjem), a lightweight Home Manager → [config](modules/desktop/system/hjem.nix) |
-| **Network** | [Tailscale](https://tailscale.com) with [Headscale](https://headscale.net) → [config](modules/desktop/networking), [firewall](hardening/README.md) |
+| **Network** | [Tailscale](https://tailscale.com) with [Headscale](https://headscale.net) → [config](modules/desktop/networking), [firewall](docs/hardening/README.md) |
 
 ### Desktop
 
@@ -62,7 +62,7 @@ The first hyperlink goes to the project, the second one to how it is set up here
 | --- | --- |
 | **Containers** | [Rootless Docker](https://docs.docker.com/engine/security/rootless/) → [config](modules/desktop/dev/docker.nix) |
 | **Lang Templates** | [devenv](https://devenv.sh) → [templates](templates) |
-| **Agents** | [Claude Code](https://code.claude.com/docs/en/overview), [opencode](https://opencode.ai) and [Amp](https://ampcode.com) → [rules and skills](agents/README.md), [repo guide](AGENTS.md) |
+| **Agents** | [Claude Code](https://code.claude.com/docs/en/overview), [opencode](https://opencode.ai) and [Amp](https://ampcode.com) → [rules and skills](docs/agents/README.md), [repo guide](AGENTS.md) |
 | **DNS** | [OpenTofu](https://opentofu.org) → [code](infra) |
 
 ## Everyday commands
@@ -78,4 +78,4 @@ just vps         # deploy cloud
 
 ## License
 
-[MIT](LICENSE). The skills in [`agents/skills/`](agents/README.md#skills) have their own.
+[MIT](LICENSE). The skills in [`agents/skills/`](docs/agents/README.md#skills) have their own.

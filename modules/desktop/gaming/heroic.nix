@@ -10,6 +10,6 @@ let
 in
 {
   config = lib.mkIf config.modules.desktop.gaming.enable {
-    hjem.users.${user}.packages = [ pkgs.heroic ];
+    hjem.users.${user}.packages = [ pkgs.nixpaks.heroic ];
   };
 }

@@ -1,6 +1,6 @@
 # Enforcing the agent rules
 
-**A proposal; none of it is enabled.** The rules and skills in this folder ([README](README.md)) are instructions, and nothing enforces them. What is below
+**A proposal; none of it is enabled.** The rules and skills in `agents/` ([README](README.md)) are instructions, and nothing enforces them. What is below
 would. Neither is a security boundary: a command matcher misses other spellings of the same action. Only a sandbox, or not giving the agent the
 credentials, is one.
 

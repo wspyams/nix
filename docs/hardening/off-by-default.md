@@ -1,7 +1,7 @@
 # Controls that are off by default
 
 Each of these can lock you out or stop hardware from working, so no host has them on. They are options, set in
-[`hosts/home/default.nix`](../hosts/home/default.nix). What is on already is in the [README](README.md).
+[`hosts/home/default.nix`](../../hosts/home/default.nix). What is on already is in the [README](README.md).
 
 Turn on one at a time, and keep a root shell open (`sudo -i` in a spare terminal) until you have tested it.
 
@@ -41,7 +41,7 @@ lasts until the next switch or boot.
   Turn it on only after `same`. After the switch, test `sudo -k; sudo true` in a second terminal before closing the root
   shell.
 
-- Recover: boot the [installer](../docs/install.md#building-the-installer-iso) (`just iso`; it needs Secure Boot off in the firmware), then:
+- Recover: boot the [installer](../install.md#building-the-installer-iso) (`just iso`; it needs Secure Boot off in the firmware), then:
 
   ```sh
   cryptsetup open /dev/disk/by-partlabel/disk-nvme0n1-cryptroot cryptroot
@@ -59,7 +59,7 @@ No kernel module can be loaded after startup, not even by root, until the next b
 
 - Risk: hardware or software whose module was not loaded yet does not work, without a clear error. The option loads the
   ones for USB storage, audio, controllers, webcams, removable filesystems, Docker and netfilter first.
-- Before: use the machine for a day, then compare `lsmod` with the list in [`kernel.nix`](kernel.nix).
+- Before: use the machine for a day, then compare `lsmod` with the list in [`kernel.nix`](../../hardening/kernel.nix).
 - Find what is missing: `sudo journalctl -k -b | grep -i module`, then add it to `boot.kernelModules`.
 - Recover: reboot into the previous generation. `sudo modprobe` does not work while it is locked.
 - VM: Docker, published ports and container networking worked, and `modprobe` was refused for root.

@@ -19,11 +19,11 @@ NixOS flake for the desktop (`home`, and `home-eac` with another kernel), the se
 
 - `outputs/x86_64-linux/<machine>.nix`: one machine, and the roles and modules it imports. Files here, in `vars/` and in `nixos-installer/`
   load by themselves.
-- `modules/`: plain NixOS modules (`modules/README.md`). The roles are `base/` (both machines), `desktop/` (with `hardening/`) and `server/` (with `base/`).
+- `modules/`: plain NixOS modules (`docs/modules.md`). The roles are `base/` (both machines), `desktop/` (with `hardening/`) and `server/` (with `base/`).
   `eac/` and the files next to the folders do nothing until imported by name.
 - A role imports every `.nix` file in its folder, and every subfolder with a `default.nix` (`mylib.scanPaths`). **A new file there is active
   at once on every host of the role.** What only one machine needs goes in `hosts/<machine>/`.
-- `hardening/`: the desktop's hardening, one file per subject.
+- `hardening/`: the desktop's hardening, one file per subject. `nixpaks/` has the sandboxed apps, used as `pkgs.nixpaks.<app>`.
 - `vars/`: values that more than one file needs, as typed options: user and paths (`identity.nix`), monitors
   (`displays.nix`), the server's addresses and public keys (`servers.nix`, with the values from `private.nix` in `nix-secrets`). Do not hardcode them.
 - Modules get `inputs`, `mylib` (`lib/`) and `myvars` (`vars/`) as arguments. Options of our own go under `modules.*`.
@@ -33,7 +33,7 @@ NixOS flake for the desktop (`home`, and `home-eac` with another kernel), the se
 - `infra/<provider>/<service>/`: OpenTofu code for what is outside NixOS. **`run.sh` can change the live service**: the user runs it.
 - Our own packages (Fresnel, VODKA, twitch-dlp-mod) are in the repo `~/nur-packages`, which an overlay adds to `pkgs`. Modules here only hold settings.
 - `overlays/`: changes to packages of nixpkgs. `templates/`: devenv projects.
-- `.tack/`: the pins (`tack`, no `flake.lock`). `agents/`: global rules and skills (`agents/README.md`).
+- `.tack/`: the pins (`tack`, no `flake.lock`). `agents/`: global rules and skills (`docs/agents/README.md`).
 
 ## Conventions
 
@@ -49,7 +49,7 @@ NixOS flake for the desktop (`home`, and `home-eac` with another kernel), the se
 - Update only the pins the task needs.
 - `git add` new files before evaluating, or Nix does not see them.
 - Before inventing a pattern, see how nixpkgs does it. `mkForce` only with a reason next to it; every option has a `description`.
-- A document about one folder is that folder's `README.md`, the rest is in `docs/`. A new one gets a line in `docs/README.md`.
+- Every document is in `docs/`, none next to the code. A new one gets a line in `docs/README.md`.
 - A temporary workaround, a frozen pin or a patch gets a row in `docs/workarounds.md` in the same change, with what has to happen before it can go.
 
 ## Skills

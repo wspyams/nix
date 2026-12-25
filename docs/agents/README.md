@@ -1,6 +1,6 @@
 # Agent rules and skills
 
-This file is for whoever maintains the rules and skills. No agent loads it by itself: [`agents.nix`](../modules/desktop/dev/agents.nix) links only `global-rules.md` and the
+This file is for whoever maintains the rules and skills. No agent loads it by itself: [`agents.nix`](../../modules/desktop/dev/agents.nix) links only `global-rules.md` and the
 folders in `skills/`.
 
 ## What lives where
@@ -12,7 +12,7 @@ folders in `skills/`.
 | `AGENTS.md`                  | Map, hard limits and conventions of this repo                            | Always, in this repo                        |
 | `.claude/skills/<name>/`     | How to do one kind of task in this repo                                  | As above, in this repo                      |
 | `.claude/RULES.md`           | What subagents get on top of that                                        | When an agent of `.claude/agents/` starts   |
-| `agents/evals/`              | [What went wrong](evals/failure-log.md), and [scenarios](evals/scenarios.md) that test the global rules | Never  |
+| `docs/agents/`               | [What went wrong](failure-log.md), and [scenarios](scenarios.md) that test the global rules | Never  |
 
 Each fact has one home. The others link to it.
 
@@ -23,7 +23,7 @@ Each fact has one home. The others link to it.
 | `agents/global-rules.md` | `~/.claude/CLAUDE.md`, `~/.config/opencode/AGENTS.md` |
 | `agents/skills/<name>`   | `~/.claude/skills/<name>`                             |
 
-[`agents.nix`](../modules/desktop/dev/agents.nix) makes these links with systemd user tmpfiles, at login. They point into the working tree
+[`agents.nix`](../../modules/desktop/dev/agents.nix) makes these links with systemd user tmpfiles, at login. They point into the working tree
 (`myvars.identity.repo`), not the Nix store, so an edit applies to the next agent session without
 a rebuild. A new or removed skill directory needs an activation.
 

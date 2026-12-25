@@ -61,13 +61,13 @@ update *pins:
 outdated:
     cd {{ repo }} && tack look
 
-# Run the pre-commit hooks on every file, evaluate every host and validate the desktop config
+# Run the pre-commit hooks on every file, evaluate every host, validate the desktop config and build the sandboxed apps
 [group('checks')]
 check:
     cd {{ repo }} && nix build --no-link .#checks.x86_64-linux.pre-commit
     cd {{ repo }} && nix flake check --no-build
     cd {{ repo }} && nix flake check --no-build ./nixos-installer
-    cd {{ repo }} && nix build --no-link .#checks.x86_64-linux.niri-config .#checks.x86_64-linux.noctalia-config
+    cd {{ repo }} && nix build --no-link .#checks.x86_64-linux.niri-config .#checks.x86_64-linux.noctalia-config .#checks.x86_64-linux.nixpaks
 
 # Format every Nix file
 [group('checks')]
