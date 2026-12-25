@@ -1,0 +1,38 @@
+name: setup
+description: Install Nix and let it fetch the private pins
+
+inputs:
+  secrets-deploy-key:
+    description: Read-only deploy key of wspyams/nix-secrets
+    required: true
+  fresnel-token:
+    description: GitHub token that can read MercuryWorkshop/fresnel and wspyams/nur-packages
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+      with:
+        # Determinate Nix; Lix says pipe-operator
+        extra-conf: |
+          extra-experimental-features = pipe-operators
+
+    - name: Credentials for the private pins
+      shell: bash
+      env:
+        DEPLOY_KEY: ${{ inputs.secrets-deploy-key }}
+        FRESNEL_TOKEN: ${{ inputs.fresnel-token }}
+      run: |
+        install -d -m 700 ~/.ssh
+        (umask 077; printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/nix-secrets)
+        git config --global core.sshCommand \
+          "ssh -i ~/.ssh/nix-secrets -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+        git config --global url."git@github.com:wspyams/nix-secrets".insteadOf \
+          "https://github.com/wspyams/nix-secrets"
+        if [[ -n $FRESNEL_TOKEN ]]; then
+          git config --global url."https://x-access-token:$FRESNEL_TOKEN@github.com/MercuryWorkshop/".insteadOf \
+            "https://github.com/MercuryWorkshop/"
+          git config --global url."https://x-access-token:$FRESNEL_TOKEN@github.com/wspyams/nur-packages".insteadOf \
+            "https://github.com/wspyams/nur-packages"
+        fi

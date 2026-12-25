@@ -1,0 +1,86 @@
+name: update
+
+on:
+  schedule:
+    - cron: "0 9 * * 5"
+  workflow_dispatch:
+
+concurrency:
+  group: update
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      HAVE_FRESNEL: ${{ secrets.FRESNEL_TOKEN != '' }}
+      HAVE_FIREHOSE_KEY: ${{ secrets.FIREHOSE_DEPLOY_KEY != '' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+        with:
+          secrets-deploy-key: ${{ secrets.NIX_SECRETS_DEPLOY_KEY }}
+          fresnel-token: ${{ secrets.FRESNEL_TOKEN }}
+
+      # May fail (an unpushed ~/bot, a revoked key): the desktop still gets its update, and the pull
+      # request says that the server was not checked.
+      - id: firehose
+        if: env.HAVE_FIREHOSE_KEY == 'true'
+        continue-on-error: true
+        uses: ./.github/actions/clone-firehose
+        with:
+          deploy-key: ${{ secrets.FIREHOSE_DEPLOY_KEY }}
+
+      # bot moves only by hand on the desktop (its pin is a path there), and the secrets pin is
+      # moved by hand too (tack cannot use the deploy key). Frozen pins stay where they are.
+      - name: Bump the pins
+        id: bump
+        run: |
+          set -o pipefail
+          nix develop -c true
+          exclude=bot,secrets
+          if [[ $HAVE_FRESNEL != true ]]; then exclude+=,nur-packages; fi
+          nix develop -c tack update --exclude="$exclude" | tee /tmp/bump.txt
+          git diff --quiet -- .tack && echo "changed=false" >> "$GITHUB_OUTPUT" || echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # A pull request opened with this job's token does not start ci.yml, so check here.
+      - name: Check the result
+        if: steps.bump.outputs.changed == 'true'
+        env:
+          HAVE_FIREHOSE: ${{ steps.firehose.outcome == 'success' }}
+        run: |
+          nix build -L --no-link .#checks.x86_64-linux.pre-commit
+          hosts=(installer)
+          skipped=()
+          if [[ $HAVE_FRESNEL == true ]]; then hosts+=(home home-eac); else skipped+=(home home-eac); fi
+          if [[ $HAVE_FIREHOSE == true ]]; then hosts+=(cloud); else skipped+=(cloud cloud-installer); fi
+          for host in "${hosts[@]}"; do
+            nix eval --raw ".#nixosConfigurations.$host.config.system.build.toplevel.drvPath"; echo
+          done
+          if [[ $HAVE_FIREHOSE == true ]]; then
+            nix eval --raw .#nixosConfigurations.cloud-installer.config.system.build.isoImage.drvPath; echo
+            hosts+=(cloud-installer)
+          fi
+          echo "Checked before opening: hooks, evaluation of ${hosts[*]}." > /tmp/checked.txt
+          if (( ${#skipped[@]} )); then
+            echo "NOT checked (repository secret missing, or its repo could not be cloned; see the run): ${skipped[*]}." >> /tmp/checked.txt
+          fi
+
+      - name: Open or refresh the pull request
+        if: steps.bump.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C update-pins
+          git commit -m "pins: weekly update" -- .tack
+          git push --force origin update-pins
+          { cat /tmp/checked.txt; echo; echo '```'; cat /tmp/bump.txt; echo '```'; } > /tmp/body.md
+          if [[ $(gh pr list --head update-pins --state open --json number --jq length) == 0 ]]; then
+            gh pr create --base main --head update-pins --title "pins: weekly update" --body-file /tmp/body.md
+          else
+            gh pr edit update-pins --body-file /tmp/body.md
+          fi

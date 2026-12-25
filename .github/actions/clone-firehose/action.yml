@@ -1,0 +1,26 @@
+name: clone-firehose
+description: Clone the private firehose repo to where the bot pin points
+
+inputs:
+  deploy-key:
+    description: Read-only deploy key of wspyams/bot
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Clone the Firehose pin
+      shell: bash
+      env:
+        FIREHOSE_DEPLOY_KEY: ${{ inputs.deploy-key }}
+      run: |
+        (umask 077; printf '%s\n' "$FIREHOSE_DEPLOY_KEY" > ~/.ssh/firehose)
+        trap 'rm -f ~/.ssh/firehose' EXIT
+        sudo install -d -o "$(id -u)" -g "$(id -g)" /home/yamil
+        GIT_SSH_COMMAND="ssh -i ~/.ssh/firehose -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \
+          git clone --quiet --branch main --single-branch git@github.com:wspyams/bot /home/yamil/bot
+        rev=$(jq -er .bot.rev .tack/pins.lock.json)
+        if ! git -C /home/yamil/bot merge-base --is-ancestor "$rev" main; then
+          echo "::error::the locked bot rev $rev is not on main of wspyams/bot; push ~/bot first"
+          exit 1
+        fi
