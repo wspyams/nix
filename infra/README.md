@@ -6,7 +6,7 @@ What exists outside NixOS, as [OpenTofu](https://opentofu.org) code. One folder 
 infra/
 ├── flake.nix          OpenTofu with the providers, from the main flake's nixpkgs
 └── cloudflare/
-    └── dns/           names that point at the server
+    └── dns/           api.yamil.sh
 ```
 
 ```sh
