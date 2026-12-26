@@ -44,7 +44,7 @@ jobs:
           set -o pipefail
           nix develop -c true
           exclude=bot,secrets
-          if [[ $HAVE_FRESNEL != true ]]; then exclude+=,nur-packages; fi
+          if [[ $HAVE_FRESNEL != true ]]; then exclude+=,nur-packages,nixium; fi
           nix develop -c tack update --exclude="$exclude" | tee /tmp/bump.txt
           git diff --quiet -- .tack && echo "changed=false" >> "$GITHUB_OUTPUT" || echo "changed=true" >> "$GITHUB_OUTPUT"
 

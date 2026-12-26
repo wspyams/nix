@@ -39,6 +39,13 @@ url = "gh:ryantm/agenix/feature/post-quantum-age"
 [inputs.helium]
 url = "gh:oxcl/nix-flake-helium-browser"
 
+[inputs.nixium]
+url = "git+https://github.com/wspyams/nixium?ref=main"
+
+[inputs.nixium.follows]
+helium = "helium"
+nixpkgs = "nixpkgs"
+
 [inputs.hjem]
 url = "gh:feel-co/hjem"
 

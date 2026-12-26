@@ -63,6 +63,7 @@ In `.claude/skills/`: `debug-nixos`, `update-pins`, `secrets`, `desktop`, `new-h
   `just update bot`, a commit and a deploy, and CI needs it pushed.
 - `~/nur-packages` (`wspyams/nur-packages`, **private**: it has patches for a private repo): our own packages. Push a change there, then
   `just update nur-packages` here.
+- `~/nixium` (`wspyams/nixium`, private): the module that configures Helium. Push a change there, then `just update nixium` here.
 - `~/nix-secrets` (`wspyams/nix-secrets`): encrypted secrets and who can read them. Edit it only when asked.
 
 ## Commands

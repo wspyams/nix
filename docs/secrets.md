@@ -57,9 +57,9 @@ On the desktop this has to happen **before** you depend on its login password.
 
 ## GitHub credentials for the private repos
 
-Nix fetches three private repos: `wspyams/nix-secrets`, `wspyams/nur-packages` and Fresnel's source, `MercuryWorkshop/fresnel`. The `gh`
+Nix fetches four private repos: `wspyams/nix-secrets`, `wspyams/nur-packages`, `wspyams/nixium` and Fresnel's source, `MercuryWorkshop/fresnel`. The `gh`
 module writes a system `gitconfig` credential helper that reads `/run/agenix/gh-token`. That token
-must have access to all three and a lifetime ≤ 366 days (organisational policy). On
+must have access to all four and a lifetime ≤ 366 days (organisational policy). On
 a fresh machine, before the first activation has written `/etc/gitconfig`, run `gh auth setup-git`
 once (or export `GH_TOKEN`).
 

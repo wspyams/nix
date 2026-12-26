@@ -138,4 +138,4 @@ Settings on GitHub (Settings → Secrets and variables → Actions):
 | `NIX_SECRETS_DEPLOY_KEY` | secret   | read-only deploy key of nix-secrets                                    |
 | `FIREHOSE_DEPLOY_KEY`         | secret   | read-only deploy key of wspyams/bot; without it `cloud` fails   |
 | `FRESNEL_TOKEN`          | secret   | fine-grained token of MercuryWorkshop that can read the contents of `fresnel`; without it `home` and `home-eac` fail |
-| `NUR_PACKAGES_TOKEN`     | secret   | fine-grained token of wspyams that can read the contents of `nur-packages`; without it `home` and `home-eac` fail |
+| `NUR_PACKAGES_TOKEN`     | secret   | fine-grained token of wspyams that can read the contents of `nur-packages` and `nixium`; without it `home` and `home-eac` fail |
