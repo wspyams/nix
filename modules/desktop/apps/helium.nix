@@ -1,8 +1,13 @@
-{ inputs, pkgs, ... }:
 {
-  imports = [ inputs.helium.nixosModules.default ];
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
+{
+  imports = [ inputs.nixium.nixosModules.default ];
 
-  programs.helium = {
+  programs.nixium.helium = {
     enable = true;
     package = pkgs.nixpaks.helium;
 
@@ -10,12 +15,22 @@
       "--enable-features=AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecodeLinuxZeroCopyGL,VaapiOnNvidiaGPUs,VaapiIgnoreDriverChecks,SecretPortalKeyProviderUseForEncryption"
     ];
 
+    autofill.passwords = false;
     policies = {
-      BrowserSignin = 0;
-      SyncDisabled = true;
-      PasswordManagerEnabled = false;
-      SpellcheckEnabled = true;
+      BrowserSignin = "off";
+      Sync = false;
+      Spellcheck = true;
       SpellcheckLanguage = [ "en-US" ];
     };
+
+    extensions = lib.genAttrs [
+      "bpaoeijjlplfjbagceilcgbkcdjbomjd" # TTV LOL PRO
+      "hlepfoohegkhhmjieoechaddaejaokhf" # Refined GitHub
+      "jinjaccalgkegednnccohejagnlnfdag" # Violentmonkey
+      "knaojofdcidpejbfbbocamfcngmlbjjb" # Lurkr
+      "lppmekppnliemjclknbagdhoocikieoi" # 7TV
+      "mmioliijnhnoblpgimnlajmefafdfilb" # Shazam
+      "oboonakemofpalcgghocfoadofidjkkk" # KeePassXC-Browser
+    ] (_: { });
   };
 }

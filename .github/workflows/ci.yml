@@ -44,7 +44,7 @@ jobs:
       matrix:
         host: [installer, home, home-eac]
     env:
-      # home and home-eac read Fresnel's source and nur-packages, which are private
+      # home and home-eac read Fresnel's source, nur-packages and nixium, which are private
       MISSING: ${{ matrix.host != 'installer' && (secrets.FRESNEL_TOKEN == '' || secrets.NUR_PACKAGES_TOKEN == '') }}
     steps:
       - if: env.MISSING == 'true'

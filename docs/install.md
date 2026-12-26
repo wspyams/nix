@@ -2,7 +2,7 @@
 
 From nothing to a running desktop. The server has its own ISO: see `~/nix-secrets/docs/cloud.md`.
 
-You need this repo's installer ISO, a GitHub account that can read `nix-secrets`, `nur-packages` and Fresnel, and the personal age key on a USB drive.
+You need this repo's installer ISO, a GitHub account that can read `nix-secrets`, `nur-packages`, `nixium` and Fresnel, and the personal age key on a USB drive.
 The whole way has not been tried yet.
 
 ## Building the installer ISO

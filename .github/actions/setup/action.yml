@@ -9,7 +9,7 @@ inputs:
     description: GitHub token that can read MercuryWorkshop/fresnel
     default: ""
   nur-packages-token:
-    description: GitHub token that can read wspyams/nur-packages
+    description: GitHub token that can read wspyams/nur-packages and wspyams/nixium
     default: ""
 
 runs:
@@ -41,4 +41,6 @@ runs:
         if [[ -n $NUR_PACKAGES_TOKEN ]]; then
           git config --global url."https://x-access-token:$NUR_PACKAGES_TOKEN@github.com/wspyams/nur-packages".insteadOf \
             "https://github.com/wspyams/nur-packages"
+          git config --global url."https://x-access-token:$NUR_PACKAGES_TOKEN@github.com/wspyams/nixium".insteadOf \
+            "https://github.com/wspyams/nixium"
         fi

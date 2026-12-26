@@ -43,6 +43,8 @@ Helium, Discord and OBS also get files picked in the file chooser. Files dragged
 - **Games:** raw access, for gyro and touchpad, only to controllers of Sony, Nintendo and Valve. No Steam Input virtual controller, which needs
   `/dev/uinput`. Installing to another folder needs that folder in the policy.
 - **mpv:** cannot open a file from anywhere else, `/tmp` included. Its screenshots go to `~/Videos/screenshots`.
+- **Helium's extensions:** the ones listed in [`helium.nix`](../../modules/desktop/apps/helium.nix) belong to the policy after the first start. Removing
+  one from the list, or booting a generation without the list, deletes it with its data. Before that, back up `~/.config/net.imput.helium` with Helium closed.
 - **Helium:** the key of its cookies comes from the Secret portal, which gives each app only its own. Helium without the sandbox cannot read these
   cookies, so a roll back logs you out.
 
