@@ -5,7 +5,6 @@ in
 {
   hjem.users.${user}.programs.nixium.helium.extensions.violentmonkey = {
     enable = true;
-    # What a script has stored belongs to its ID
     scripts = {
       cs-rin-enhanced = {
         id = 9001;
