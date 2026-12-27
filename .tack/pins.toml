@@ -93,3 +93,25 @@ type = "fetch"
 [inputs.nixpak]
 url = "gh:nixpak/nixpak"
 type = "fetch"
+
+[inputs.cs-rin-enhanced]
+url = "gh:SubZeroPL/cs-rin-ru-enhanced-mod"
+type = "fetch"
+
+[inputs.cs-rin-enhanced-external]
+url = "gh:Altansar69/CS.RIN.RU-Enhanced-external"
+type = "fetch"
+
+[inputs.cs-rin-hover-preview]
+url = "https://update.greasyfork.org/scripts/580613/2019848/hover-preview.user.js"
+type = "fixed"
+unpack = "file"
+
+[inputs.jquery]
+url = "https://code.jquery.com/jquery-3.7.1.min.js"
+type = "fixed"
+unpack = "file"
+
+[inputs.catppuccin-userstyles]
+url = "gh:catppuccin/userstyles"
+type = "fetch"

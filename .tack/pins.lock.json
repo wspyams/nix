@@ -2,7 +2,11 @@
   "$declared": {
     "agenix": "github:ryantm/agenix/feature/post-quantum-age",
     "bot": "git+file:///home/yamil/bot?ref=main",
+    "catppuccin-userstyles": "github:catppuccin/userstyles",
     "chaotic": "github:chaotic-cx/nyx/nyxpkgs-unstable",
+    "cs-rin-enhanced": "github:SubZeroPL/cs-rin-ru-enhanced-mod",
+    "cs-rin-enhanced-external": "github:Altansar69/CS.RIN.RU-Enhanced-external",
+    "cs-rin-hover-preview": "https://update.greasyfork.org/scripts/580613/2019848/hover-preview.user.js",
     "disko": "github:nix-community/disko",
     "epic-games-launcher": "github:Hy4ri/epic-games-launcher-flake",
     "flake-parts": "github:hercules-ci/flake-parts",
@@ -10,6 +14,7 @@
     "helium": "github:oxcl/nix-flake-helium-browser",
     "hjem": "github:feel-co/hjem",
     "import-tree": "github:denful/import-tree",
+    "jquery": "https://code.jquery.com/jquery-3.7.1.min.js",
     "lanzaboote": "github:nix-community/lanzaboote",
     "lix": "https://git.lix.systems/lix-project/lix/archive/main.tar.gz",
     "mpv-reduce-stream-cache": "github:divout/mpv_reduce_stream_cache",
@@ -40,6 +45,19 @@
     "narHash": "sha256-7GzHMsiGcNx9nGyJ9gnE14IKa3Dlii3yYUliLIqfWOE=",
     "lastModified": 1798066279
   },
+  "catppuccin-userstyles": {
+    "type": "github",
+    "owner": "catppuccin",
+    "repo": "userstyles",
+    "rev": "e60d1fc2afd0f8e28598f06f6df9c8458fbbfbe5",
+    "narHash": "sha256-3FhCJxEhr54lxtXDyuUrroWrOVl0aHGypta1vmxIHxs=",
+    "lastModified": 1797537959,
+    "archive": {
+      "hash": "sha256-c2Hmx1AWoW+FlXZWGZfiiuss9cJD0ezsvpyRafR4q0M=",
+      "outHash": "sha256-DIUJs0DnquFWnvz23UZXG/0CdWxEDaRWRwy66NDiTJY="
+    },
+    "public": true
+  },
   "chaotic": {
     "type": "github",
     "owner": "chaotic-cx",
@@ -48,6 +66,38 @@
     "narHash": "sha256-164l0L0jSjRdvtMxjlI5Jq0qDfks9+0XomzH0BXvfEs=",
     "lastModified": 1797689875,
     "public": true
+  },
+  "cs-rin-enhanced": {
+    "type": "github",
+    "owner": "SubZeroPL",
+    "repo": "cs-rin-ru-enhanced-mod",
+    "rev": "5500a9061aca7e522ad1c3096f9e2408f3fcd462",
+    "narHash": "sha256-vnwopHTZo525DGDtuIl1QXlYppxBplSq/YQUMlg/2TM=",
+    "lastModified": 1782831285,
+    "archive": {
+      "hash": "sha256-w6Pwmc/UNBKeI9WUp6TWG0KkX7gREgahQ5cdeF/KZes=",
+      "outHash": "sha256-7AFDzAOqMZ6Hoi04N3onln5SJnfWkHgixH+n/LlMU8k="
+    },
+    "public": true
+  },
+  "cs-rin-enhanced-external": {
+    "type": "github",
+    "owner": "Altansar69",
+    "repo": "CS.RIN.RU-Enhanced-external",
+    "rev": "1c85a6caffd8bc98cf1aca60268cd366871a91ca",
+    "narHash": "sha256-tJ8G3tZ90Iv7KGsBYazBeX2uz6xndslDN7jT2GkiKBo=",
+    "lastModified": 1769052932,
+    "archive": {
+      "hash": "sha256-iRd2r9QvGv7PHWXuJBdi9Joe0/+IyrzuFGigLw/Uajs=",
+      "outHash": "sha256-sS7fvre3SpG2KhmG//s/jfbpJC8B5gRpIYDTbJV/ss4="
+    },
+    "public": true
+  },
+  "cs-rin-hover-preview": {
+    "type": "fixed",
+    "url": "https://update.greasyfork.org/scripts/580613/2019848/hover-preview.user.js",
+    "sha256": "sha256-b2s/Xzbcb/ORr9NjwV9Wtxpz7biPPZe8W4N1GEUQtgU=",
+    "unpack": "file"
   },
   "disko": {
     "type": "github",
@@ -111,6 +161,12 @@
     "narHash": "sha256-ljEMTXP/rH0tOvDzc9gzwww6KcHRPRnEHzd9lK48V7s=",
     "lastModified": 1788467110,
     "public": true
+  },
+  "jquery": {
+    "type": "fixed",
+    "url": "https://code.jquery.com/jquery-3.7.1.min.js",
+    "sha256": "sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=",
+    "unpack": "file"
   },
   "lanzaboote": {
     "type": "github",
