@@ -57,7 +57,16 @@ in
             }) ./heroic.nix).env;
 
           helium = lib.makeOverridable (
-            args: (wrap (final.callPackage "${inputs.helium}/helium.nix" args) ./helium.nix).env
+            args:
+            let
+              # Without libpulse it falls back to ALSA, which has no configuration in the sandbox.
+              helium = (final.callPackage "${inputs.helium}/helium.nix" args).overrideAttrs (old: {
+                preFixup = old.preFixup + ''
+                  gappsWrapperArgs+=(--prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ final.libpulseaudio ]}")
+                '';
+              });
+            in
+            (wrap helium ./helium.nix).env
           ) { };
 
           # nixpak's env cannot rewrite bin/imv, a script that names its own path.
