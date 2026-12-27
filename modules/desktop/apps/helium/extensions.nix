@@ -4,23 +4,10 @@ let
 in
 {
   hjem.users.${user}.programs.nixium.helium = {
-    # Removing an entry deletes the extension with its data.
     extensions = {
       keepassxc-browser = {
         enable = true;
         pinned = true;
-      };
-      dark-reader = {
-        enable = true;
-        pinned = true;
-        settings = {
-          fetchNews = false;
-          # Catppuccin Mocha, for the sites that its styles do not cover
-          theme = {
-            darkSchemeBackgroundColor = "#1e1e2e";
-            darkSchemeTextColor = "#cdd6f4";
-          };
-        };
       };
       consent-o-matic.enable = true;
       indie-wiki-buddy.enable = true;
@@ -61,14 +48,13 @@ in
       rovalra-roblox-improved.enable = true;
       btroblox.enable = true;
 
-      # From fmhy.net
       control-panel-for-twitter.enable = true;
       faststream.enable = true;
       ublacklist.enable = true;
       fmhy-safeguard.enable = true;
     };
 
-    # Steam Inventory Helper asks for every site. Here, because `extensions` has no option for its limits.
+    # assign SIH the sites it needs and nothing more
     policies.ExtensionSettings.cmeakgjggjdlcpncigglobpjbkabhmjl = {
       installation_mode = "normal_installed";
       update_url = "https://clients2.google.com/service/update2/crx?prodversion=999";
