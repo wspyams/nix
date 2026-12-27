@@ -40,7 +40,7 @@ url = "gh:ryantm/agenix/feature/post-quantum-age"
 url = "gh:oxcl/nix-flake-helium-browser"
 
 [inputs.nixium]
-url = "git+https://github.com/wspyams/nixium?ref=main"
+url = "gh:wspyams/nixium"
 
 [inputs.nixium.follows]
 helium = "helium"

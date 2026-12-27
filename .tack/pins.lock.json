@@ -15,7 +15,7 @@
     "mpv-reduce-stream-cache": "github:divout/mpv_reduce_stream_cache",
     "nightcap-mac": "github:CoderDayton/nightcap-mac",
     "nix-flatpak": "github:gmodena/nix-flatpak",
-    "nixium": "git+https://github.com/wspyams/nixium?ref=main",
+    "nixium": "github:wspyams/nixium",
     "nixos-ai-skill": "github:marceloeatworld/nixos-ai-skill",
     "nixpak": "github:nixpak/nixpak",
     "nixpkgs": "github:NixOS/nixpkgs/nixos-unstable",
@@ -161,12 +161,13 @@
     "public": true
   },
   "nixium": {
-    "type": "git",
-    "url": "https://github.com/wspyams/nixium",
-    "ref": "refs/heads/main",
-    "rev": "13141969bae97053356d931ba4c5b7188f625281",
-    "narHash": "sha256-olCLG5qdVniAB65YRkPulxjsRbmkhVJIG/gec9YGCoo=",
-    "lastModified": 1798264107
+    "type": "github",
+    "owner": "wspyams",
+    "repo": "nixium",
+    "rev": "a4867b82a2fc90c26890b1fd415303cc2c60a969",
+    "narHash": "sha256-Rceo0x3S2LVT8RQw9mCjongPKX/bS+bPiT/8avWjrYI=",
+    "lastModified": 1798333196,
+    "public": true
   },
   "nixos-ai-skill": {
     "type": "github",

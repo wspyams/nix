@@ -1,13 +1,19 @@
 {
   inputs,
   lib,
+  myvars,
   pkgs,
   ...
 }:
+let
+  inherit (myvars.identity) user;
+in
 {
+  # Only the system can write policies, which it takes from the users of hjem.
   imports = [ inputs.nixium.nixosModules.default ];
+  hjem.extraModules = [ inputs.nixium.hjemModules.default ];
 
-  programs.nixium.helium = {
+  hjem.users.${user}.programs.nixium.helium = {
     enable = true;
     package = pkgs.nixpaks.helium;
 
@@ -15,11 +21,11 @@
       "--enable-features=AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecodeLinuxZeroCopyGL,VaapiOnNvidiaGPUs,VaapiIgnoreDriverChecks,SecretPortalKeyProviderUseForEncryption"
     ];
 
-    autofill.passwords = false;
     policies = {
-      BrowserSignin = "off";
-      Sync = false;
-      Spellcheck = true;
+      BrowserSignin = 0;
+      SyncDisabled = true;
+      PasswordManagerEnabled = false;
+      SpellcheckEnabled = true;
       SpellcheckLanguage = [ "en-US" ];
     };
 
