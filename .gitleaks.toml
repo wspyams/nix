@@ -2,7 +2,7 @@
 useDefault = true
 
 [[allowlists]]
-description = "Chatterino hotkeys, not API keys"
+description = "Chatterino hotkeys"
 condition = "AND"
 paths = ['''^modules/desktop/apps/chatterino/settings\.json$''']
 regexTarget = "line"

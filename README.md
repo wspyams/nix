@@ -17,10 +17,6 @@ Here lies my NixOS configuration for all of my devices.
 | [`cloud`](hosts/cloud) | VPS that runs the [firehose](modules/firehose.nix) |
 | [`installer`, `cloud-installer`](nixos-installer) | Live ISOs with this repo on them |
 
-## What is in it
-
-The first hyperlink goes to the project, the second one to how it is set up here.
-
 ### System
 
 |  |  |
