@@ -92,6 +92,11 @@ type = "fetch"
 url = "gh:nixpak/nixpak"
 type = "fetch"
 
+[inputs.nix-cachyos-kernel]
+# release only has kernels that are already in its binary cache, built with its own nixpkgs
+url = "gh:xddxdd/nix-cachyos-kernel/release"
+exclude_follow = ["nixpkgs"]
+
 [inputs.cs-rin-enhanced]
 url = "gh:SubZeroPL/cs-rin-ru-enhanced-mod"
 type = "fetch"

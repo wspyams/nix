@@ -16,6 +16,7 @@ These do nothing until a machine imports them by name:
 | Module | What it does | Imported by |
 | --- | --- | --- |
 | [`eac/`](eac.md) | The kernel that Easy Anti-Cheat accepts (`kernel.nix`), and its boot entry (`boot-entry.nix`) | `home-eac` and `home` |
+| [`gaming-kernel.nix`](../modules/gaming-kernel.nix) | CachyOS kernel with its binary cache, `ntsync` and the `scx_lavd` scheduler | `home` |
 | [`firehose.nix`](../modules/firehose.nix) | The bot and its databases | `cloud` |
 | [`headless-recovery.nix`](../modules/headless-recovery.nix) | A machine without a screen keeps booting towards SSH after a fault | `cloud` |
 | [`watchdog.nix`](../modules/watchdog.nix) | [Reboot after a panic or a hang](#reboot-after-a-panic-or-a-hang) | `home`, and `cloud` through the one above |
@@ -41,7 +42,7 @@ A role is all or nothing, except for these options:
 | --- | --- | --- |
 | `modules.desktop.gaming.enable` | off | `home`, `home-eac` |
 | `modules.desktop.gaming.bongoCat.enable` | off | `home`, `home-eac` |
-| `modules.desktop.gaming.scx.enable` | off | |
+| `modules.desktop.gaming.scx.enable` | off | `home` |
 | `modules.zram.enable` | on | All |
 | `modules.remote-builders.enable` | off | |
 | `hardening.*` | see [off-by-default.md](hardening/off-by-default.md) | |
