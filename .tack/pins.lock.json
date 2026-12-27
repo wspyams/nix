@@ -230,9 +230,9 @@
     "type": "github",
     "owner": "wspyams",
     "repo": "nixium",
-    "rev": "3fffe8e46f1b6e99d9a257ba6a2032e0b8609ce6",
-    "narHash": "sha256-bonbyd8xLMLH5U13xTyBNpCYBnHqjd2PqrtlOX5jD8s=",
-    "lastModified": 1798398804,
+    "rev": "a2dec55da3e2c141edfd3569081843147b2e176c",
+    "narHash": "sha256-oA7aaPCGFA7EzyuIw/+fGW2d+MMU+RTdwUdr5BeEZ7g=",
+    "lastModified": 1798400463,
     "public": true
   },
   "nixos-ai-skill": {
