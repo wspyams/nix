@@ -31,7 +31,6 @@ tag = "v{version}"
 [inputs.chaotic]
 url = "gh:chaotic-cx/nyx/nyxpkgs-unstable"
 exclude_follow = ["nixpkgs"]
-frozen = "3ac349eb6a990a9c09c8a4f720965dae3adb3ad5"
 
 [inputs.agenix]
 url = "gh:ryantm/agenix/feature/post-quantum-age"
@@ -51,7 +50,6 @@ url = "gh:feel-co/hjem"
 
 [inputs.epic-games-launcher]
 url = "gh:Hy4ri/epic-games-launcher-flake"
-frozen = "90cfb327a5d6673364bab9e1e29f21d2fb2ab976"
 
 [inputs.nix-flatpak]
 url = "gh:gmodena/nix-flatpak"

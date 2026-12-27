@@ -62,9 +62,9 @@
     "type": "github",
     "owner": "chaotic-cx",
     "repo": "nyx",
-    "rev": "3ac349eb6a990a9c09c8a4f720965dae3adb3ad5",
-    "narHash": "sha256-164l0L0jSjRdvtMxjlI5Jq0qDfks9+0XomzH0BXvfEs=",
-    "lastModified": 1797689875,
+    "rev": "394ff5325b387817f67b15c564499c8a35320043",
+    "narHash": "sha256-CC7oowwo4WEVz3gI13IeD1aicdG3hsKYGIIjh7VLElw=",
+    "lastModified": 1798183963,
     "public": true
   },
   "cs-rin-enhanced": {
@@ -112,9 +112,9 @@
     "type": "github",
     "owner": "Hy4ri",
     "repo": "epic-games-launcher-flake",
-    "rev": "90cfb327a5d6673364bab9e1e29f21d2fb2ab976",
-    "narHash": "sha256-GRM8mUcR48tQZp03Hw7bUj3TYes75gnagw98sklae4g=",
-    "lastModified": 1797463241,
+    "rev": "06b3a9df4e51b0dfb615dcfbd9cc0340da4b2d67",
+    "narHash": "sha256-tPCc/TDhOWCRlvK57nzcpcLnJJmkEXfJ1nYkgwc9SFw=",
+    "lastModified": 1797710557,
     "public": true
   },
   "flake-parts": {

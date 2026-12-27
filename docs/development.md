@@ -67,8 +67,7 @@ False positives go in [`.gitleaks.toml`](../.gitleaks.toml).
 ## Pins
 
 Dependencies are pinned with [tack](https://docs.manic.systems/tack), not flake inputs: [`.tack/pins.toml`](../.tack/pins.toml) declares them, `.tack/pins.lock.json` locks
-them, and there is no `flake.lock`. To bump, run `tack update`, check the diff, and commit the lock. `chaotic` and `epic-games-launcher` are `frozen`; bump
-them with `tack update <name>`, after a look at [workarounds.md](workarounds.md).
+them, and there is no `flake.lock`. To bump, run `just update`, check the diff, and commit the lock.
 
 [Lix](https://lix.systems) comes from the `lix` pin, which follows its `main` branch, through the NixOS module in that repo
 ([`modules/base/nix.nix`](../modules/base/nix.nix)). It is built from source when the configured caches do not have it.
