@@ -10,9 +10,9 @@ Updating and activating are two steps, and the second is the user's. Never combi
 ## Before
 
 - `git status` is clean and `just check` passes, so that there is something to compare with.
-- Look in `docs/workarounds.md` for the pins that will move. `chaotic` and `epic-games-launcher` are frozen: they move only when named, and each
-  row says when it may.
+- Look in `docs/workarounds.md` for the pins that will move. After `chaotic` or `epic-games-launcher` moved, Fortnite has to be tried in `home-eac`.
 - `nur-packages` is our own repo, `~/nur-packages`: Fresnel, VODKA and twitch-dlp-mod. It moves when something was pushed there.
+- `nixium` is our own repo too, `~/nixium`: the module that configures Helium.
 - `secrets` moves after a change in `~/nix-secrets` (`just update secrets`), and `bot` only when asked. A new `bot` revision has to be pushed to `wspyams/bot` for CI.
 - Note the server's derivation: `nix eval --raw .#nixosConfigurations.cloud.config.system.build.toplevel.drvPath`
 

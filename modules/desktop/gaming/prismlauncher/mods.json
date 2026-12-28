@@ -1,0 +1,132 @@
+{
+  "bedwars": {
+    "evergreenhud": {
+      "hash": "sha512-olN1OydZYeA3v2GtPOAhctWEW1OjUoEzUAt4ZoYwLoguTv2YSb2hcJLnXRfg59HEtkjtr8rj8Iv63Agv+NL3Nw==",
+      "url": "https://cdn.modrinth.com/data/1yIQcc2b/versions/YAwKwEPz/EvergreenHUD-1.8.9-forge-2.1.7.jar"
+    },
+    "hypixel_mod_api": {
+      "hash": "sha512-GbWUyGTg9rxk0PExQuXg0jRJvxULHRhQ64DfiwhofHrTPpqYVtgjWpMjM7Hmesh7kboHxZGpzRb16/kOuyMNhg==",
+      "url": "https://cdn.modrinth.com/data/1A2mKfBx/versions/2N48727l/HypixelModAPI-1.0.3.jar"
+    },
+    "hytils-reborn": {
+      "hash": "sha512-v/+JGv6qH+P9TpJUsZappllcvBpz088dYcb98ZIxKKrv6/cTJQLw1S072WgF3WSXjRFzC2Koa+fJ5AzFX7eJPQ==",
+      "url": "https://cdn.modrinth.com/data/nF6YaBfO/versions/xcRqlbrZ/Hytils%20Reborn-1.8.9-forge-1.7.5.jar"
+    },
+    "overflowanimations": {
+      "hash": "sha512-UmVoB44O0Xrg5g7Ur2noctfl2KB3vLiIH0F7gg538WZopq0qcYR1t/RVVP3XeImoNxZqxstZFDAdJX0mtfBpWg==",
+      "url": "https://cdn.modrinth.com/data/4Hfmgaef/versions/elKb2H82/OverflowAnimations-1.8.9-forge-2.2.5.jar"
+    },
+    "patcher": {
+      "hash": "sha512-3El5/OZ9ThwYFDuzae8PWXQ4qSW6pHzqMK67AnuBOiUg/hblj260pV6AqNIr+rhvEAAJ6aKzX92dIZVk4wDQtA==",
+      "url": "https://cdn.modrinth.com/data/YknNc5nN/versions/iNjGeSxM/PolyPatcher-1.8.9-forge-1.10.4.jar"
+    },
+    "polysprint": {
+      "hash": "sha512-+qdOufG5IvAJ7Bc49Xuz8tqh4hEp1cuPhQEHcR/CCffnqQVC3kpklKdf56faKoaqoyAHKhC+O+rdJD52nypjJQ==",
+      "url": "https://cdn.modrinth.com/data/i9xRThb3/versions/95qrJcnP/PolySprint-1.8.9-forge-1.0.2.jar"
+    }
+  },
+  "ranked": {
+    "krypton": {
+      "hash": "sha512-ueb/Taqm/Gg1dTWpN7WVDx6PWlvEreVt9xzJX+te+R/uaH2QtJBLSb8K8mDUbmwvicx4wicf7Fn0xogZugxt5w==",
+      "url": "https://github.com/Minecraft-Java-Edition-Speedrunning/legal-mods/raw/2ba63fc475270404e4a1c1f910f22bdc9bc14186/legal-mods/krypton/1.15-1.16.1/krypton-1.16.1-backport-0.1.3-SNAPSHOT+2021-02-20.jar"
+    },
+    "lazydfu": {
+      "hash": "sha512-ILHNPmIFHH10mOzcSZEqy5GPxHSNRpxnwHjMlxlyiXYOZLkzmk1KA9F19kjIvoYB0TF3appr24gyzs3ab8RkmA==",
+      "url": "https://cdn.modrinth.com/data/hvFnDODi/versions/0.1.2/lazydfu-0.1.2.jar"
+    },
+    "mcsrranked": {
+      "hash": "sha512-DRwfrHDizhpqYFN5mHBXz/pstS1ytB7iHUWPEnQtegkgv/TDmVZr6WQ7IQsMMKGnvLbFnf0MpHn9oXnu6Ox0zA==",
+      "url": "https://cdn.modrinth.com/data/I9W1u5Ac/versions/U1VnFKDT/mcsrranked-6.1.1.jar"
+    },
+    "sodium": {
+      "hash": "sha512-EOKqjYx9ZL/UQzI6yeYaD0x/7vPrmuXYPb1fEV36LSXIMzEJOgLO23BYXtJ+0sxowtdDdqsjrQSTudJJ/iDLLw==",
+      "url": "https://github.com/Minecraft-Java-Edition-Speedrunning/legal-mods/raw/2ba63fc475270404e4a1c1f910f22bdc9bc14186/legal-mods/sodium/1.16.1/sodium-2.5.1+1.16.1.jar"
+    },
+    "standardsettings": {
+      "hash": "sha512-390DkgX84KFpdmFaSFWJr+QTukiO0p95WG0vrwwpK6bEMpcvNBMaUzK4qODIDIHjYCPu6F12nufa1+Hz1hE4DA==",
+      "url": "https://github.com/Minecraft-Java-Edition-Speedrunning/legal-mods/raw/2ba63fc475270404e4a1c1f910f22bdc9bc14186/legal-mods/standardsettings/1.16-1.16.1/standardsettings-2.3+1.16-1.16.1.jar"
+    },
+    "starlight": {
+      "hash": "sha512-NpFVRmE7j7zjLNKywM9+5C8fSfkEEoUYSmY4LyAvA5ZuPBt5IVX/IicENCFuKtoxbbiOYXQu0JxyjLOk5Ew7sg==",
+      "url": "https://github.com/Minecraft-Java-Edition-Speedrunning/legal-mods/raw/2ba63fc475270404e4a1c1f910f22bdc9bc14186/legal-mods/starlight/1.16-1.16.5/starlight-1.3.0+1.16.x-backport-1.1.3.jar"
+    },
+    "voyager": {
+      "hash": "sha512-evCrx2QIz2fbw9WaFT2tFpBMyTqQeKqoto6O4rr0nqQFh+bsCvAVKwtRlSVNKERTaOfsL5NEZ2pbO46F2zt18A==",
+      "url": "https://github.com/Minecraft-Java-Edition-Speedrunning/legal-mods/raw/2ba63fc475270404e4a1c1f910f22bdc9bc14186/legal-mods/voyager/1.14-1.16.5/voyager-1.0.1.jar"
+    }
+  },
+  "rsg": {
+    "antigone": {
+      "hash": "sha512-s4XnYVxkTA81S4VAn5XBN0E0g3lgV6B1W08md7is8+sN2oxV1/tDWN1ePETyjGOBbHhzNrVKw3WcqEJL/BCEkw==",
+      "url": "https://github.com/Minecraft-Java-Edition-Speedrunning/legal-mods/raw/2ba63fc475270404e4a1c1f910f22bdc9bc14186/legal-mods/antigone/1.16.1/antigone-1.16.1-2.0.0.jar"
+    },
+    "antiresourcereload": {
+      "hash": "sha512-aNlWG053Vjx8y1W8sL6lHvVsdFIWnPV9UprDOcCOrvBTZ5PyoIs2ANxb49YTr6chgt5V4fkVrfIhpdHu0x97rg==",
+      "url": "https://github.com/Minecraft-Java-Edition-Speedrunning/legal-mods/raw/2ba63fc475270404e4a1c1f910f22bdc9bc14186/legal-mods/antiresourcereload/1.16.1/antiresourcereload-5.2.0+1.16.1.jar"
+    },
+    "atum": {
+      "hash": "sha512-12ThqCtq6IoN0d/fYHSqgIBjFyER8GISVn1TEoQifG/2TZ86jG+TcyfvyAqp5tehOLyPYGUwGCmh14JaWm3VZw==",
+      "url": "https://github.com/Minecraft-Java-Edition-Speedrunning/legal-mods/raw/2ba63fc475270404e4a1c1f910f22bdc9bc14186/legal-mods/atum/1.16-1.16.1/atum-2.7.2+1.16-1.16.1.jar"
+    },
+    "chunkumulator": {
+      "hash": "sha512-DgTIGyt73G/GZPs6TcmUdaFWOCfyIZKBFeFbGwFk7UnN0Jm8xZQ85rQgiG87UeY5q869T73bqPOXPlRjEpAcHw==",
+      "url": "https://github.com/Minecraft-Java-Edition-Speedrunning/legal-mods/raw/2ba63fc475270404e4a1c1f910f22bdc9bc14186/legal-mods/chunkumulator/1.16-1.16.1/chunkumulator-1.1.1+MC1.16.1.jar"
+    },
+    "fast_reset": {
+      "hash": "sha512-rRr4RZqyei5FptaDTfm+kkmd+Kbe8Bcaakmx+rBjq3DoVAmLG197j4p0GY085eyi0mZTHKH66wyA9M7rW6/Upg==",
+      "url": "https://github.com/Minecraft-Java-Edition-Speedrunning/legal-mods/raw/2ba63fc475270404e4a1c1f910f22bdc9bc14186/legal-mods/fast_reset/1.16-1.16.5/fast-reset-2.4.1+1.16.x.jar"
+    },
+    "glacier": {
+      "hash": "sha512-7geE0daZW5YJ8sv9vimDajC1YrlfEN7is/N7RjO5psu8qjuT0A/20gqxnI9DL7wOt4vxbvMuf+OSpXu3iOhwVQ==",
+      "url": "https://github.com/Minecraft-Java-Edition-Speedrunning/legal-mods/raw/d6ed9613e0cf3a2291b8e756ed10a0b127ce632f/legal-mods/glacier/1.16.1/glacier-1.0.1.jar"
+    },
+    "krypton": {
+      "hash": "sha512-ueb/Taqm/Gg1dTWpN7WVDx6PWlvEreVt9xzJX+te+R/uaH2QtJBLSb8K8mDUbmwvicx4wicf7Fn0xogZugxt5w==",
+      "url": "https://github.com/Minecraft-Java-Edition-Speedrunning/legal-mods/raw/2ba63fc475270404e4a1c1f910f22bdc9bc14186/legal-mods/krypton/1.15-1.16.1/krypton-1.16.1-backport-0.1.3-SNAPSHOT+2021-02-20.jar"
+    },
+    "lazydfu": {
+      "hash": "sha512-ILHNPmIFHH10mOzcSZEqy5GPxHSNRpxnwHjMlxlyiXYOZLkzmk1KA9F19kjIvoYB0TF3appr24gyzs3ab8RkmA==",
+      "url": "https://cdn.modrinth.com/data/hvFnDODi/versions/0.1.2/lazydfu-0.1.2.jar"
+    },
+    "lazystronghold": {
+      "hash": "sha512-xzn/LUaVWRQX6ZBHn9tfLeK1AocNjGOsmGbez56I513x5sTSoA7er35bR4DJ1CxtE6ekOxInphCnrG2xIXZOTQ==",
+      "url": "https://github.com/Minecraft-Java-Edition-Speedrunning/legal-mods/raw/2ba63fc475270404e4a1c1f910f22bdc9bc14186/legal-mods/lazystronghold/1.16.1/lazystronghold-1.1.4+1.16.1.jar"
+    },
+    "lithium": {
+      "hash": "sha512-U/Z6vzJVWNdg19L0Tsi70U3HGApuE38a7VSzeusNO1dLWfdZcLV2XTDmDfSK7T4n1jJ1lFKx5mxaEjd2+FjtMQ==",
+      "url": "https://github.com/Minecraft-Java-Edition-Speedrunning/legal-mods/raw/2ba63fc475270404e4a1c1f910f22bdc9bc14186/legal-mods/lithium/1.16.1/lithium-1.0+backport-0.6.7+1.16.1.jar"
+    },
+    "seedqueue": {
+      "hash": "sha512-X5pnibXTw4SPyHvdWW2tmfpcKBdV9HUtyB/HcUkcA19gu4fV/RSONEod6J4dHMfh35B/2ulmFxL0R6lvyzZ7XA==",
+      "url": "https://github.com/Minecraft-Java-Edition-Speedrunning/legal-mods/raw/862df8672efd646247966732d197548e3a2c2593/legal-mods/seedqueue/1.16.1/seedqueue-1.8.2+1.16.1.jar"
+    },
+    "sodium": {
+      "hash": "sha512-EOKqjYx9ZL/UQzI6yeYaD0x/7vPrmuXYPb1fEV36LSXIMzEJOgLO23BYXtJ+0sxowtdDdqsjrQSTudJJ/iDLLw==",
+      "url": "https://github.com/Minecraft-Java-Edition-Speedrunning/legal-mods/raw/2ba63fc475270404e4a1c1f910f22bdc9bc14186/legal-mods/sodium/1.16.1/sodium-2.5.1+1.16.1.jar"
+    },
+    "speedrunapi": {
+      "hash": "sha512-0ZMbtF9n9RLOFlIjhRtM2D1+8tOvyDFEBmqM9HQpgNNRTCJpYFq/O85m7g1LbXliKuCMvKswWBT7v9SVAAiOlA==",
+      "url": "https://github.com/Minecraft-Java-Edition-Speedrunning/legal-mods/raw/2ba63fc475270404e4a1c1f910f22bdc9bc14186/legal-mods/speedrunapi/1.16-1.16.1/speedrunapi-2.2+1.16-1.16.1.jar"
+    },
+    "speedrunigt": {
+      "hash": "sha512-S4fawMoIw1lNik5V8SegfF3w9NjEQgDhWFhYD11XopbpRWsBwP05wxP0tJ2x/OrYI7kdEB+63HpldPwPMfg5ig==",
+      "url": "https://github.com/Minecraft-Java-Edition-Speedrunning/legal-mods/raw/2ba63fc475270404e4a1c1f910f22bdc9bc14186/legal-mods/speedrunigt/1.16.1/SpeedRunIGT-16.0+1.16.1.jar"
+    },
+    "standardsettings": {
+      "hash": "sha512-390DkgX84KFpdmFaSFWJr+QTukiO0p95WG0vrwwpK6bEMpcvNBMaUzK4qODIDIHjYCPu6F12nufa1+Hz1hE4DA==",
+      "url": "https://github.com/Minecraft-Java-Edition-Speedrunning/legal-mods/raw/2ba63fc475270404e4a1c1f910f22bdc9bc14186/legal-mods/standardsettings/1.16-1.16.1/standardsettings-2.3+1.16-1.16.1.jar"
+    },
+    "starlight": {
+      "hash": "sha512-NpFVRmE7j7zjLNKywM9+5C8fSfkEEoUYSmY4LyAvA5ZuPBt5IVX/IicENCFuKtoxbbiOYXQu0JxyjLOk5Ew7sg==",
+      "url": "https://github.com/Minecraft-Java-Edition-Speedrunning/legal-mods/raw/2ba63fc475270404e4a1c1f910f22bdc9bc14186/legal-mods/starlight/1.16-1.16.5/starlight-1.3.0+1.16.x-backport-1.1.3.jar"
+    },
+    "voyager": {
+      "hash": "sha512-evCrx2QIz2fbw9WaFT2tFpBMyTqQeKqoto6O4rr0nqQFh+bsCvAVKwtRlSVNKERTaOfsL5NEZ2pbO46F2zt18A==",
+      "url": "https://github.com/Minecraft-Java-Edition-Speedrunning/legal-mods/raw/2ba63fc475270404e4a1c1f910f22bdc9bc14186/legal-mods/voyager/1.14-1.16.5/voyager-1.0.1.jar"
+    },
+    "worldpreview": {
+      "hash": "sha512-SIpC3w2uab6kX8eoDwlFFbblBoMpXfy+zpuN3NtUbmUcFPbt62xBFCQbQQgULS4X+L8MKVGrBVVampGFRyi6rw==",
+      "url": "https://github.com/Minecraft-Java-Edition-Speedrunning/legal-mods/raw/2ba63fc475270404e4a1c1f910f22bdc9bc14186/legal-mods/worldpreview/1.16-1.16.1/worldpreview-6.3.1+1.16-1.16.1.jar"
+    }
+  }
+}

@@ -54,7 +54,7 @@ backup-vps:
 # Bump all pins, or only the named ones (`tack undo` rolls back)
 [group('pins')]
 update *pins:
-    cd {{ repo }} && tack update {{ pins }}
+    cd {{ repo }} && GITHUB_TOKEN=$(gh auth token) tack update {{ pins }}
 
 # Show which pins are behind
 [group('pins')]

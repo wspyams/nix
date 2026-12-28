@@ -28,7 +28,7 @@ Once per machine, from `~/nixos`, after `just apply` put the files on the ESP: e
 Secure Boot keys, and add the firmware entry (partition 1 of the disk is the ESP):
 
 ```bash
-rev=$(grep -m1 -oP 'frozen = "\K[0-9a-f]+' .tack/pins.toml)   # the chaotic pin
+rev=$(grep -A5 '^  "chaotic"' .tack/pins.lock.json | grep -oP '"rev": "\K[0-9a-f]+')
 sudo NIXPKGS_ALLOW_UNFREE=1 nix run --impure "github:chaotic-cx/nyx/$rev#linux_cachyos-eac-bin.enroll"
 sudo efibootmgr --create-only --disk /dev/nvme0n1 --part 1 --label "CachyOS EAC" --loader '\EFI\cachyos-eac\systemd-bootx64.efi'
 ```
@@ -57,8 +57,8 @@ Notes:
   the `VK_NV_raw_access_chains` device extension. The EAC system sets
   `VKD3D_DISABLE_EXTENSIONS=VK_NV_raw_access_chains` for the whole session.
 - The launcher itself comes from the separate `epic-games-launcher` pin
-  (Hy4ri's repackage of Epic's daily `.deb`). The pin is [frozen](workarounds.md):
-  `tack update epic-games-launcher` moves it to what Epic currently ships.
+  (Hy4ri's repackage of Epic's daily `.deb`). `just update epic-games-launcher` moves it to
+  what Epic currently ships.
 - `module.sig_enforce=1` means DKMS/out-of-tree modules do not load. The
   config only uses in-tree modules plus Chaotic's signed NVIDIA open modules.
 - Both reboot commands are needed: the first picks the CachyOS-signed systemd-boot, the second our

@@ -13,7 +13,10 @@ let
 in
 {
   flake.nixosConfigurations = {
-    home = mkSystem [ ../../modules/eac/boot-entry.nix ];
+    home = mkSystem [
+      ../../modules/eac/boot-entry.nix
+      ../../modules/gaming-kernel.nix
+    ];
     home-eac = mkSystem [ ../../modules/eac/kernel.nix ];
   };
 }

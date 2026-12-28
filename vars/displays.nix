@@ -2,7 +2,7 @@
 {
   options.displays = lib.mkOption {
     type = with lib.types; attrsOf (attrsOf (either int str));
-    description = "Monitors: connector, mode and position in the layout.";
+    description = "Monitors: connector, mode and position in the layout";
     default = {
       main = {
         output = "DP-2";

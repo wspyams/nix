@@ -43,7 +43,6 @@ in
     ];
     bind.ro = [
       "/etc/chromium"
-      "/etc/helium"
       "/etc/machine-id"
       "/etc/passwd"
       "/etc/static"

@@ -17,10 +17,6 @@ Here lies my NixOS configuration for all of my devices.
 | [`cloud`](hosts/cloud) | VPS that runs the [firehose](modules/firehose.nix) |
 | [`installer`, `cloud-installer`](nixos-installer) | Live ISOs with this repo on them |
 
-## What is in it
-
-The first hyperlink goes to the project, the second one to how it is set up here.
-
 ### System
 
 |  |  |
@@ -50,7 +46,7 @@ The first hyperlink goes to the project, the second one to how it is set up here
 
 |  |  |
 | --- | --- |
-| **Browser** | [Helium](https://github.com/imputnet/helium) → [config](modules/desktop/apps/helium.nix) |
+| **Browser** | [Helium](https://github.com/imputnet/helium) → [config](modules/desktop/apps/helium) |
 | **Files** | [Nemo](https://github.com/linuxmint/nemo) → [config](modules/desktop/apps/nemo.nix), synced with [Syncthing](https://syncthing.net) → [config](modules/desktop/apps/syncthing.nix) |
 | **Media** | [mpv](https://mpv.io), [imv](https://sr.ht/~exec64/imv/) and [OBS](https://obsproject.com) → [config](modules/desktop/apps) |
 | **Passwords** | [KeePassXC](https://keepassxc.org) → [config](modules/desktop/apps/keepassxc.nix) |
