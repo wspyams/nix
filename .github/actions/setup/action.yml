@@ -11,6 +11,12 @@ inputs:
   nur-packages-token:
     description: GitHub token that can read wspyams/nur-packages
     default: ""
+  forgejo-host:
+    description: Host of the Forgejo server with the assistant's source, which is not public
+    default: ""
+  forgejo-token:
+    description: Token of that server that can read the source
+    default: ""
 
 runs:
   using: composite
@@ -27,6 +33,8 @@ runs:
         DEPLOY_KEY: ${{ inputs.secrets-deploy-key }}
         FRESNEL_TOKEN: ${{ inputs.fresnel-token }}
         NUR_PACKAGES_TOKEN: ${{ inputs.nur-packages-token }}
+        FORGEJO_HOST: ${{ inputs.forgejo-host }}
+        FORGEJO_TOKEN: ${{ inputs.forgejo-token }}
       run: |
         install -d -m 700 ~/.ssh
         (umask 077; printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/nix-secrets)
@@ -41,4 +49,8 @@ runs:
         if [[ -n $NUR_PACKAGES_TOKEN ]]; then
           git config --global url."https://x-access-token:$NUR_PACKAGES_TOKEN@github.com/wspyams/nur-packages".insteadOf \
             "https://github.com/wspyams/nur-packages"
+        fi
+        if [[ -n $FORGEJO_HOST && -n $FORGEJO_TOKEN ]]; then
+          git config --global url."https://x-access-token:$FORGEJO_TOKEN@$FORGEJO_HOST/".insteadOf \
+            "https://$FORGEJO_HOST/"
         fi

@@ -138,3 +138,5 @@ Settings on GitHub (Settings → Secrets and variables → Actions):
 | `FIREHOSE_DEPLOY_KEY`         | secret   | read-only deploy key of wspyams/bot; without it `cloud` fails   |
 | `FRESNEL_TOKEN`          | secret   | fine-grained token of MercuryWorkshop that can read the contents of `fresnel`; without it `home` and `home-eac` fail |
 | `NUR_PACKAGES_TOKEN`     | secret   | fine-grained token of wspyams that can read the contents of `nur-packages`; without it `home` and `home-eac` fail |
+| `FORGEJO_HOST`           | secret   | host of the Forgejo server with the assistant's source: `forgejo` in `private.nix`, without `https://`. A secret so that logs hide it |
+| `FORGEJO_TOKEN`          | secret   | token of that server that can read the source; without both `home` and `home-eac` fail |
