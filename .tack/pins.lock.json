@@ -282,9 +282,9 @@
     "type": "git",
     "url": "https://github.com/wspyams/nix-secrets",
     "ref": "refs/heads/main",
-    "rev": "5f2546553a743970819aeea9d039453587f9008c",
-    "narHash": "sha256-u0H2+ANxUfxhK5ofYS0XYJMFySWTo4LGiGthLGCn6qY=",
-    "lastModified": 1798556283
+    "rev": "84500abd493763f1ea0b334eb5e74cee533f3546",
+    "narHash": "sha256-1ashdGdiM6vi8Xp2IxM2s4Pn/6eYOZQT2lP3o/ARSoc=",
+    "lastModified": 1798561110
   },
   "sls-steam": {
     "type": "github",
