@@ -42,9 +42,9 @@
     "type": "git",
     "url": "file:///home/yamil/bot",
     "ref": "refs/heads/main",
-    "rev": "c0d76751bb5f6921ba9802e10f127d97d6acc526",
-    "narHash": "sha256-7GzHMsiGcNx9nGyJ9gnE14IKa3Dlii3yYUliLIqfWOE=",
-    "lastModified": 1798066279
+    "rev": "d6f2ddbf76aa8180cba5677c253d385a8a408bc2",
+    "narHash": "sha256-OfJkuCPktvWd4Nxez+/wqjl1YUUninqyiK4mxyG/oSA=",
+    "lastModified": 1798514055
   },
   "catppuccin-userstyles": {
     "type": "github",
@@ -274,17 +274,17 @@
     "type": "git",
     "url": "https://github.com/wspyams/nur-packages",
     "ref": "refs/heads/main",
-    "rev": "c19cf100f0a417be8278474eeca59786ae070d79",
-    "narHash": "sha256-pqQdOIfzV1i8SqjcRbHl5yw1D9E7SAp35vZixjcpa3E=",
-    "lastModified": 1798180655
+    "rev": "b73dfee6a47c74eae146bcf896a29227f8322c2e",
+    "narHash": "sha256-ffmN4WjiiTHSeqvDT6jephF8CW3a41K0mMlG6fxwrAY=",
+    "lastModified": 1798517180
   },
   "secrets": {
     "type": "git",
     "url": "https://github.com/wspyams/nix-secrets",
     "ref": "refs/heads/main",
-    "rev": "07036282789ff0d491a5b0771682dc2d0779435d",
-    "narHash": "sha256-daPx9+P875KC8RaAKt+u2o9GO42I0ZAZKrXyJ9UlLaE=",
-    "lastModified": 1798220883
+    "rev": "fa9992ece274f87513ba775d928f1769fa277703",
+    "narHash": "sha256-fRDX9ytvkzF+2eqITbK0o5XlSwDP/SvAdgIX2A2M+os=",
+    "lastModified": 1798512615
   },
   "sls-steam": {
     "type": "github",
