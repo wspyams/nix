@@ -78,6 +78,8 @@ in
 
     firehosePeers.enable = true;
 
+    queryAssistant.url = "http://${myvars.private.homeTailnetAddress}:8788";
+
     ownerStyle.twitch.enable = true;
     ownerStyle.sevenTv.enable = true;
 
@@ -117,6 +119,7 @@ in
       defaultPrefix = "-";
       devEvalEnabled = true;
       queryFresnelUrl = myvars.private.fresnelGateway;
+      queryWakeWord = "derakkuma";
     };
   };
   services.bot.firehose.enable = lib.mkForce false;
