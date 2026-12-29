@@ -12,6 +12,8 @@ let
   dir = "/var/lib/${name}";
   password = "${dir}/password.cred";
   botSocket = "/run/${name}-bot.sock";
+  # Only says whether a passkey request waits.
+  passkeyDir = "${name}-passkey";
 
   hardening = {
     InaccessiblePaths = [
@@ -64,6 +66,8 @@ in
 
   # The bot shows the requests, and only it can tell the reader that the owner allowed one.
   services.assistant.chatbot.secretAccess = true;
+  # The browser's sign-ins with a passkey, which the reader signs.
+  services.assistant.settings.ASSISTANT_PASSKEY_SOCKET = "/run/${name}/socket";
 
   systemd = {
     tmpfiles.settings.${name} = {
@@ -121,6 +125,7 @@ in
             "${name}-bot.socket"
           ];
           LoadCredentialEncrypted = "vault-password:${password}";
+          RuntimeDirectory = passkeyDir;
           User = name;
           Group = name;
           CapabilityBoundingSet = "";
@@ -162,7 +167,10 @@ in
         };
       };
 
-      ${bot}.environment.KDBX_SOCKET = botSocket;
+      ${bot}.environment = {
+        KDBX_SOCKET = botSocket;
+        KDBX_PASSKEYS_WAITING = "/run/${passkeyDir}/waiting";
+      };
 
       # The same user as the assistant, but they have no use for the socket.
       assistant-fresnel = hidden;
