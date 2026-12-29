@@ -43,6 +43,34 @@ in
     };
   };
 
+  # The app listens on the tailnet address only. This is http://localhost and http://home on this machine, and nothing
+  # another machine can reach.
+  systemd.sockets.assistant-local = {
+    description = "The assistant's app on this machine's own names";
+    wantedBy = [ "sockets.target" ];
+    listenStreams = map (address: "${address}:${toString port}") [
+      "127.0.0.1"
+      "127.0.0.2"
+      "[::1]"
+    ];
+  };
+  systemd.services.assistant-local = {
+    description = "The assistant's app on this machine's own names";
+    serviceConfig = {
+      ExecStart = "${config.systemd.package}/lib/systemd/systemd-socket-proxyd ${host}:${toString port}";
+      CapabilityBoundingSet = "";
+      DynamicUser = true;
+      PrivateDevices = true;
+      ProtectHome = true;
+      ProtectSystem = "strict";
+      RestrictAddressFamilies = [
+        "AF_INET"
+        "AF_INET6"
+        "AF_UNIX"
+      ];
+    };
+  };
+
   systemd.services.assistant-chatbot-token-hash.restartTriggers = [
     config.age.secrets.assistant-chatbot-token.file
   ];
