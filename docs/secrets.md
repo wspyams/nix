@@ -78,6 +78,12 @@ Paste a plain GitHub token (classic PAT with `repo` + `read:org`; add
 run `gh auth login`, because `GH_TOKEN` takes precedence over anything it
 stores.
 
+## Certificate of the assistant's app
+
+[`assistant-https.nix`](../modules/desktop/apps/assistant-https.nix) proves to Let's Encrypt that `derakkuma.yamil.sh` is ours with a DNS record, and
+needs a Cloudflare API token for that: Zone → Zone → Read and Zone → DNS → Edit, only for the zone `yamil.sh`. `agenix -e acme-cloudflare-token.age`
+takes the plain token. It can change every record of the zone, so it is not the one for [`infra/`](infra.md) and can be revoked alone.
+
 ## Amp CLI
 
 [`amp-cli.nix`](../modules/desktop/dev/amp-cli.nix) installs [Amp](https://ampcode.com) and a wrapper that exports
