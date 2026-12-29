@@ -9,6 +9,7 @@
 let
   inherit (config.services.assistant) chatbot port;
   host = myvars.private.homeTailnetAddress;
+  inherit (myvars.servers) cloud;
 in
 {
   imports = [ inputs.nur-packages.nixosModules.assistant ];
@@ -25,7 +26,7 @@ in
     chatbot = {
       enable = true;
       inherit host;
-      clients = [ myvars.servers.cloud.tailnetAddress ];
+      clients = [ cloud.tailnetAddress ];
       tokenFile = config.age.secrets.assistant-chatbot-token.path;
     };
   };
@@ -33,7 +34,11 @@ in
   # The daemon knows its owner by the tailnet login, and refuses loopback.
   systemd.services.assistant = {
     path = [ pkgs.fresnel-wrapped ];
-    environment.FRESNEL_DAEMON = host;
+    environment = {
+      FRESNEL_DAEMON = host;
+      # Not HTTPS_PROXY: the proxy only lets the readers' sites through, and the backend needs others.
+      READER_PROXY = "http://${cloud.tailnetAddress}:${toString cloud.readerProxyPort}";
+    };
   };
 
   age.secrets.assistant-chatbot-token.file = mylib.secretFile "bot/assistant-chatbot-token.age";
