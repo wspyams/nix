@@ -19,6 +19,7 @@ The overview of the repo is the [README](../README.md) at its root. What concern
 - [development.md](development.md): add a feature or a host, the commands, pins, our own packages, CI.
 - [secrets.md](secrets.md): who can read which secret, change or add one, tokens for GitHub and Amp.
 - [install.md](install.md): install the desktop, Secure Boot, join the tailnet.
+- [assistant-keypaste.md](assistant-keypaste.md): give the assistant logins from a KeePass vault, allow one, update keypaste.
 
 ## Look something up
 
