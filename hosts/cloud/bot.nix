@@ -78,7 +78,10 @@ in
 
     firehosePeers.enable = true;
 
-    queryAssistant.url = "http://${myvars.private.homeTailnetAddress}:8788";
+    queryAssistant = {
+      url = "http://${myvars.private.homeTailnetAddress}:8788";
+      posts = true;
+    };
 
     ownerStyle.twitch.enable = true;
     ownerStyle.sevenTv.enable = true;
