@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "kdbx": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/server.ts"],
+      "cwd": "${PLUGIN_DATA}",
+      "env": {
+        "KDBX_SOCKET": "/run/assistant-kdbx/socket"
+      }
+    }
+  }
+}

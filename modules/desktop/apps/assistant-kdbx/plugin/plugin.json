@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "kdbx",
+  "version": "1.0.0",
+  "description": "Logins and one-time codes from the KeePass vault on this computer. Each use is allowed in Discord; hidden values never reach the agent.",
+  "license": "MIT",
+  "extensions": {
+    "systems.rachel.assistant": {
+      "servers": {
+        "kdbx": {
+          "scope": "shared",
+          "secretSource": { "list": "list_entries", "resolve": "resolve_entry" }
+        }
+      },
+      "displayName": "KeePass"
+    }
+  }
+}
