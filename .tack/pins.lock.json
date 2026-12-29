@@ -274,17 +274,17 @@
     "type": "git",
     "url": "https://github.com/wspyams/nur-packages",
     "ref": "refs/heads/main",
-    "rev": "b73dfee6a47c74eae146bcf896a29227f8322c2e",
-    "narHash": "sha256-ffmN4WjiiTHSeqvDT6jephF8CW3a41K0mMlG6fxwrAY=",
-    "lastModified": 1798517180
+    "rev": "b38b169d30c7839a9e4dda6aae24d9a280cf5014",
+    "narHash": "sha256-GS64NPxU5TuvcMWeMno8kh33VideaJ2J6jT9oa+LNKo=",
+    "lastModified": 1798552613
   },
   "secrets": {
     "type": "git",
     "url": "https://github.com/wspyams/nix-secrets",
     "ref": "refs/heads/main",
-    "rev": "fa9992ece274f87513ba775d928f1769fa277703",
-    "narHash": "sha256-fRDX9ytvkzF+2eqITbK0o5XlSwDP/SvAdgIX2A2M+os=",
-    "lastModified": 1798512615
+    "rev": "52255c5cbaeaceb56f57d28e1096945395b556b6",
+    "narHash": "sha256-BxopZreRo1VqNa+IoU0mX1jMU+cxIZSS1rboQtwwkiE=",
+    "lastModified": 1798554485
   },
   "sls-steam": {
     "type": "github",

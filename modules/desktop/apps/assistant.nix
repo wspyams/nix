@@ -26,20 +26,26 @@ in
     chatbot = {
       enable = true;
       inherit host;
-      clients = [ cloud.tailnetAddress ];
+      clients = [
+        cloud.tailnetAddress
+        host
+      ];
       tokenFile = config.age.secrets.assistant-chatbot-token.path;
     };
   };
 
-  # The daemon knows its owner by the tailnet login, and refuses loopback.
   systemd.services.assistant = {
+    restartTriggers = [ config.age.secrets.assistant-chatbot-token.file ];
     path = [ pkgs.fresnel-wrapped ];
     environment = {
-      FRESNEL_DAEMON = host;
       # Not HTTPS_PROXY: the proxy only lets the readers' sites through, and the backend needs others.
       READER_PROXY = "http://${cloud.tailnetAddress}:${toString cloud.readerProxyPort}";
     };
   };
+
+  systemd.services.assistant-chatbot-token-hash.restartTriggers = [
+    config.age.secrets.assistant-chatbot-token.file
+  ];
 
   age.secrets.assistant-chatbot-token.file = mylib.secretFile "bot/assistant-chatbot-token.age";
   networking.firewall.interfaces.tailscale0.allowedTCPPorts = [
