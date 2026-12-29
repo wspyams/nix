@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "keypaste",
+  "version": "1.0.0",
+  "description": "Logins and one-time codes from one folder of a KeePass vault, through keypaste on this computer. Every use is allowed in keypaste too; values never reach the agent.",
+  "license": "MIT",
+  "extensions": {
+    "systems.rachel.assistant": {
+      "servers": {
+        "keypaste": {
+          "scope": "shared",
+          "secretSource": { "list": "list_entries", "resolve": "resolve_entry" }
+        }
+      },
+      "displayName": "keypaste"
+    }
+  }
+}

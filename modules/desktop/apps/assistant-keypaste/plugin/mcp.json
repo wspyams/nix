@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "keypaste": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/server.ts"],
+      "cwd": "${PLUGIN_DATA}",
+      "env": {
+        "KEYPASTE_SOCKET": "/run/assistant-keypaste/socket"
+      }
+    }
+  }
+}
