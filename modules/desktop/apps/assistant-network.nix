@@ -58,7 +58,7 @@ in
       iptables -w -A ${chain} -d 100.64.0.0/10 -j REJECT
       ip6tables -w -A ${chain} -d fd7a:115c:a1e0::/48 -j REJECT
       ip46tables -A ${chain} -o ${config.services.tailscale.interfaceName} -j REJECT
-      # On this machine the bot needs nothing else, and the assistant only its model bridge and what it started itself.
+      # On this machine the bot needs nothing else, and the assistant only its model relay and what it started itself.
       ip46tables -A ${chain} -o lo -m owner --uid-owner ${bot} -j REJECT
       iptables -w -A ${chain} -o lo -p tcp -d 127.0.0.1 --dport ${toString config.services.assistant.relayPort} -j RETURN
       ip46tables -A ${chain} -o lo ! -p tcp -j REJECT
