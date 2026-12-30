@@ -274,9 +274,9 @@
     "type": "git",
     "url": "https://github.com/wspyams/nur-packages",
     "ref": "refs/heads/main",
-    "rev": "b4d955fa352d7d9e47954bd31a30e93c5335babc",
-    "narHash": "sha256-UpKk8/emiG+VLNofwOLsmS9MBKCQqIaTJq5o5WDSi+g=",
-    "lastModified": 1798595089
+    "rev": "5cbaafd58ac80390889243582897143a5ec1c4b2",
+    "narHash": "sha256-whijR4yTuBTIfzNbVMu6Hm8hPKL0zlt7GA5kPf4bC9E=",
+    "lastModified": 1798595432
   },
   "secrets": {
     "type": "git",

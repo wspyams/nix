@@ -1,7 +1,6 @@
 {
   config,
   inputs,
-  lib,
   mylib,
   myvars,
   pkgs,
@@ -57,18 +56,9 @@ in
   # For signing in CLIProxyAPI as its service user with `-antigravity-login -no-browser`.
   environment.systemPackages = [ config.services.cliproxyapi.package ];
 
-  # The pinned nur-packages module still starts agy-bridge; CLIProxyAPI replaces it.
-  systemd.services.assistant-agy-bridge.wantedBy = lib.mkForce [ ];
-
   systemd.services.assistant = {
-    wants = lib.mkForce [
-      "cliproxyapi.service"
-      "network-online.target"
-    ];
-    after = lib.mkForce [
-      "cliproxyapi.service"
-      "network-online.target"
-    ];
+    wants = [ "cliproxyapi.service" ];
+    after = [ "cliproxyapi.service" ];
     restartTriggers = [ config.age.secrets.assistant-chatbot-token.file ];
     path = [ pkgs.fresnel-wrapped ];
     environment = {
