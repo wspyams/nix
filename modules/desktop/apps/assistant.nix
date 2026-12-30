@@ -1,6 +1,7 @@
 {
   config,
   inputs,
+  lib,
   mylib,
   myvars,
   pkgs,
@@ -10,16 +11,21 @@ let
   inherit (config.services.assistant) chatbot port;
   host = myvars.private.homeTailnetAddress;
   inherit (myvars.servers) cloud;
+  proxyPort = 8317;
+  model = "gemini-3.1-flash-lite";
 in
 {
   imports = [ inputs.nur-packages.nixosModules.assistant ];
 
+  # The cheapest Gemini the assistant recognizes among Antigravity's models.
   services.assistant = {
     enable = true;
-    gateway = myvars.private.fresnelGateway;
+    relayPort = proxyPort;
     settings = {
       ASSISTANT_HOST = host;
-      ASSISTANT_MODEL_ID = "claude-sonnet-5-6";
+      ASSISTANT_MODEL_ID = model;
+      ASSISTANT_REVIEW_MODEL = model;
+      ASSISTANT_MEMORY_MODEL = model;
       ASSISTANT_PUBLIC_URL = "http://${host}:${toString port}";
     };
     browser.enable = true;
@@ -34,7 +40,35 @@ in
     };
   };
 
+  # The assistant's model calls, logged in to Antigravity as the service user.
+  services.cliproxyapi = {
+    enable = true;
+    settings = {
+      config-version = 8;
+      server = {
+        host = "127.0.0.1";
+        port = proxyPort;
+      };
+      # Not a secret: the assistant's default key on a loopback-only port.
+      access.api-keys = [ "local" ];
+    };
+  };
+
+  # For signing in CLIProxyAPI as its service user with `-antigravity-login -no-browser`.
+  environment.systemPackages = [ config.services.cliproxyapi.package ];
+
+  # The pinned nur-packages module still starts agy-bridge; CLIProxyAPI replaces it.
+  systemd.services.assistant-agy-bridge.wantedBy = lib.mkForce [ ];
+
   systemd.services.assistant = {
+    wants = lib.mkForce [
+      "cliproxyapi.service"
+      "network-online.target"
+    ];
+    after = lib.mkForce [
+      "cliproxyapi.service"
+      "network-online.target"
+    ];
     restartTriggers = [ config.age.secrets.assistant-chatbot-token.file ];
     path = [ pkgs.fresnel-wrapped ];
     environment = {
