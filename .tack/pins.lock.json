@@ -42,9 +42,9 @@
     "type": "git",
     "url": "file:///home/yamil/bot",
     "ref": "refs/heads/main",
-    "rev": "d6f2ddbf76aa8180cba5677c253d385a8a408bc2",
-    "narHash": "sha256-OfJkuCPktvWd4Nxez+/wqjl1YUUninqyiK4mxyG/oSA=",
-    "lastModified": 1798514055
+    "rev": "a4b555932bb4659ed38fe0aa57ec573091ace45b",
+    "narHash": "sha256-H1haIuw57s0xmNsNdOI97+jf8rj7aSSDnbFSi3VZC+M=",
+    "lastModified": 1798595091
   },
   "catppuccin-userstyles": {
     "type": "github",
@@ -274,9 +274,9 @@
     "type": "git",
     "url": "https://github.com/wspyams/nur-packages",
     "ref": "refs/heads/main",
-    "rev": "0293f74f2bfcad4605a71df9c2b1c5c30de11afb",
-    "narHash": "sha256-+SQUyeqk6NFVkprrc5iiScLH8v5x/Re/BrVCv6NzdhU=",
-    "lastModified": 1798591977
+    "rev": "b4d955fa352d7d9e47954bd31a30e93c5335babc",
+    "narHash": "sha256-UpKk8/emiG+VLNofwOLsmS9MBKCQqIaTJq5o5WDSi+g=",
+    "lastModified": 1798595089
   },
   "secrets": {
     "type": "git",
