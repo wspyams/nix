@@ -49,11 +49,16 @@ in
       ${allow assistant (lib.elemAt gateway 0) (lib.elemAt gateway 1)}
       ${allow assistant cloud.tailnetAddress cloud.readerProxyPort}
       ${allow bot host config.services.assistant.chatbot.port}
+      # Tailscale MagicDNS is the resolver in /etc/resolv.conf, and its addresses are in the tailnet ranges below.
+      iptables -w -A ${chain} -p udp -d 100.100.100.100 --dport 53 -j RETURN
+      iptables -w -A ${chain} -p tcp -d 100.100.100.100 --dport 53 -j RETURN
+      ip6tables -w -A ${chain} -p udp -d fd7a:115c:a1e0::53 --dport 53 -j RETURN
+      ip6tables -w -A ${chain} -p tcp -d fd7a:115c:a1e0::53 --dport 53 -j RETURN
       # This machine's own address goes over lo, and the routes of other machines have addresses of any kind.
       iptables -w -A ${chain} -d 100.64.0.0/10 -j REJECT
       ip6tables -w -A ${chain} -d fd7a:115c:a1e0::/48 -j REJECT
       ip46tables -A ${chain} -o ${config.services.tailscale.interfaceName} -j REJECT
-      # On this machine the bot needs nothing else, and the assistant only its model relay and what it started itself.
+      # On this machine the bot needs nothing else, and the assistant only its model bridge and what it started itself.
       ip46tables -A ${chain} -o lo -m owner --uid-owner ${bot} -j REJECT
       iptables -w -A ${chain} -o lo -p tcp -d 127.0.0.1 --dport ${toString config.services.assistant.relayPort} -j RETURN
       ip46tables -A ${chain} -o lo ! -p tcp -j REJECT
