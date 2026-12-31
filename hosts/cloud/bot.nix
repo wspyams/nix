@@ -40,7 +40,7 @@ in
         9422
       ];
       uplink.authorizedKeys = [
-        "ssh-mldsa44-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJxWzeYQdtpM5g0krvjmAiVzjgfV+JEYWY0kwHRY9OIm firehose-uplink desktop->firehose"
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJxWzeYQdtpM5g0krvjmAiVzjgfV+JEYWY0kwHRY9OIm firehose-uplink desktop->firehose"
       ];
     };
 
