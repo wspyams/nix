@@ -47,7 +47,7 @@ function ask(request: Record<string, unknown>): Promise<Reply> {
 	});
 }
 
-const LOGIN_NOTE = "they allow it with the button in the Discord bot's message to them; the card in the app can't, and Always allow does nothing";
+const LOGIN_NOTE = "allowed via app card or Discord bot approval";
 const CODE_NOTE = "ask only once the page wants the code, after a new search each time, and type it at once: it is valid for less than a minute";
 
 async function list(query: string) {
