@@ -10,6 +10,7 @@ let
 in
 {
   # chat_minute is partitioned by day in the server's time zone.
+  # post-quantum migration update
   services.clickhouse.serverConfig.timezone = "UTC";
   systemd.services.clickhouse.serviceConfig.CPUWeight = 25;
   environment.systemPackages = [ pkgs.python3 ];
