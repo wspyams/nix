@@ -10,10 +10,10 @@ let
 
   mods = lib.importJSON ./prismlauncher/mods.json;
 
-  fabric = [
+  fabric = minecraft: [
     {
       uid = "net.minecraft";
-      version = "1.16.1";
+      version = minecraft;
       important = true;
     }
     {
@@ -77,7 +77,7 @@ let
 
     rsg = {
       name = "RSG 1.16.1";
-      components = fabric;
+      components = fabric "1.16.1";
       settings = java21 // {
         MaxMemAlloc = 8192;
       };
@@ -90,12 +90,13 @@ let
 
     ranked = {
       name = "MCSR Ranked";
-      components = fabric;
+      components = fabric "1.16.1";
       settings = java21 // {
         MaxMemAlloc = 4096;
       };
       seed."options.txt" = toOptions (options116 // { gamma = "1.0"; });
     };
+
   };
 
   toOptions = lib.generators.toKeyValue {
@@ -107,7 +108,11 @@ in
 {
   config = lib.mkIf config.modules.desktop.gaming.enable {
     hjem.users.${user} = {
-      packages = [ pkgs.prismlauncher ];
+      # jdk25 stays in the profile for ZogBattle, which Prism manages outside Nix.
+      packages = [
+        pkgs.jdk25
+        pkgs.prismlauncher
+      ];
 
       xdg.data.files = lib.concatMapAttrs (
         id: instance:
@@ -153,10 +158,13 @@ in
     systemd.user.tmpfiles.users.${user}.rules = lib.concatLists (
       lib.mapAttrsToList (
         id: instance:
-        lib.mapAttrsToList (
-          path: text:
-          "C %h/.local/share/${instanceDir id}/minecraft/${path} 0644 - - - ${pkgs.writeText (baseNameOf path) text}"
-        ) instance.seed
+        lib.concatLists (
+          lib.mapAttrsToList (path: text: [
+            "C %h/.local/share/${instanceDir id}/minecraft/${path} 0644 - - - ${pkgs.writeText (baseNameOf path) text}"
+            # C keeps the read-only mode of the store file.
+            "z %h/.local/share/${instanceDir id}/minecraft/${path} 0644 - - - -"
+          ]) instance.seed
+        )
       ) instances
     );
   };
