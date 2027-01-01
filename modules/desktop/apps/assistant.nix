@@ -26,6 +26,7 @@ in
       ASSISTANT_REVIEW_MODEL = model;
       ASSISTANT_MEMORY_MODEL = model;
       ASSISTANT_PUBLIC_URL = "http://${host}:${toString port}";
+      ASSISTANT_GOOGLE_CLIENT_ID = "833086192146-dqkajmsoks38lacdm2nbvccl6jn2pof0.apps.googleusercontent.com";
     };
     browser.enable = true;
     chatbot = {
@@ -49,7 +50,7 @@ in
         port = proxyPort;
       };
       # Not a secret: the assistant's default key on a loopback-only port.
-      access.api-keys = [ "local" ];
+      access.api-keys = [ "[redacted]" ];
     };
   };
 
@@ -67,9 +68,9 @@ in
     };
   };
 
-  # The app listens on the tailnet address only. This is http://localhost and http://home on this machine, and nothing
+  # The app listens on the tailnet address only. This is http://[redacted]host and http://home on this machine, and nothing
   # another machine can reach.
-  systemd.sockets.assistant-local = {
+  systemd.sockets.assistant-[redacted] = {
     description = "The assistant's app on this machine's own names";
     wantedBy = [ "sockets.target" ];
     listenStreams = map (address: "${address}:${toString port}") [
@@ -78,7 +79,7 @@ in
       "[::1]"
     ];
   };
-  systemd.services.assistant-local = {
+  systemd.services.assistant-[redacted] = {
     description = "The assistant's app on this machine's own names";
     serviceConfig = {
       ExecStart = "${config.systemd.package}/lib/systemd/systemd-socket-proxyd ${host}:${toString port}";
