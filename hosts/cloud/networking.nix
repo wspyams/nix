@@ -5,6 +5,7 @@ in
 {
   imports = [
     ./routed-block.nix
+    ./reader-proxy.nix
     ./tailnet-split.nix
     ./rps.nix
     ./static-address.nix

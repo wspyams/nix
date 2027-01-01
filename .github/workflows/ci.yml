@@ -44,12 +44,12 @@ jobs:
       matrix:
         host: [installer, home, home-eac]
     env:
-      # home and home-eac read Fresnel's source and nur-packages, which are private
-      MISSING: ${{ matrix.host != 'installer' && (secrets.FRESNEL_TOKEN == '' || secrets.NUR_PACKAGES_TOKEN == '') }}
+      # home and home-eac read the sources of Fresnel and the assistant, and nur-packages, which are private
+      MISSING: ${{ matrix.host != 'installer' && (secrets.FRESNEL_TOKEN == '' || secrets.NUR_PACKAGES_TOKEN == '' || secrets.FORGEJO_HOST == '' || secrets.FORGEJO_TOKEN == '') }}
     steps:
       - if: env.MISSING == 'true'
         run: |
-          echo "::error::${{ matrix.host }} cannot be checked without the secrets FRESNEL_TOKEN and NUR_PACKAGES_TOKEN (docs/development.md → CI)"
+          echo "::error::${{ matrix.host }} cannot be checked without the secrets FRESNEL_TOKEN, NUR_PACKAGES_TOKEN, FORGEJO_HOST and FORGEJO_TOKEN (docs/development.md → CI)"
           exit 1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup
@@ -57,6 +57,8 @@ jobs:
           secrets-deploy-key: ${{ secrets.NIX_SECRETS_DEPLOY_KEY }}
           fresnel-token: ${{ secrets.FRESNEL_TOKEN }}
           nur-packages-token: ${{ secrets.NUR_PACKAGES_TOKEN }}
+          forgejo-host: ${{ secrets.FORGEJO_HOST }}
+          forgejo-token: ${{ secrets.FORGEJO_TOKEN }}
       - run: nix eval --raw .#nixosConfigurations.${{ matrix.host }}.config.system.build.toplevel.drvPath
       - if: matrix.host == 'home'
         run: nix build -L --no-link .#checks.x86_64-linux.niri-config .#checks.x86_64-linux.noctalia-config

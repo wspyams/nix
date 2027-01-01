@@ -6,7 +6,7 @@ What exists outside NixOS, as [OpenTofu](https://opentofu.org) code. One folder 
 infra/
 ├── flake.nix          OpenTofu with the providers, from the main flake's nixpkgs
 └── cloudflare/
-    └── dns/           api.yamil.sh
+    └── dns/           api.yamil.sh, derakkuma.yamil.sh
 ```
 
 ```sh
@@ -20,18 +20,19 @@ Running `run.sh` can change the live service. Credentials come from environment 
 
 ## DNS on Cloudflare
 
-Managed here: the A record of `api.yamil.sh`, with the public address of `cloud` from [`vars/servers.nix`](../vars/servers.nix).
+Managed here: the A record of `api.yamil.sh`, with the public address of `cloud` from [`vars/servers.nix`](../vars/servers.nix), and of
+`derakkuma.yamil.sh`, the assistant's app, with the tailnet address of `home`. Only the tailnet can reach that address, but anyone can look it up.
 
 Not managed here: every other record of the zone. They are never changed or deleted.
 
 - [`main.tf`](../infra/cloudflare/dns/main.tf): the provider.
-- [`dns.tf`](../infra/cloudflare/dns/dns.tf): the records. Another name for the server is one more word in `names`.
+- [`dns.tf`](../infra/cloudflare/dns/dns.tf): the records. Another name is one more line in `addresses`.
 - [`run.sh`](../infra/cloudflare/dns/run.sh): shows the changes and applies them after a `yes`.
 
 It reads a Cloudflare API token from the variable `CLOUDFLARE_API_TOKEN`. The code reads the zone and its records, and creates or changes records, so the
 token needs those rights for this one zone and no others.
 
-A record that exists already is taken over. The first run must say `1 to import, 0 to add` and `0 to destroy`.
+A record that exists already is taken over: it is imported, not added. Every run must say `0 to destroy`.
 
-- **Risk:** a wrong address takes the API and the firehose down until it is corrected. Every other record is left alone.
+- **Risk:** a wrong address takes its names down until it is corrected. Every other record is left alone.
 - **Rollback:** correct `dns.tf` or the address and run it again.

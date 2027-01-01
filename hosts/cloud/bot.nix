@@ -57,13 +57,14 @@ in
         url = "https://logs.cyex.app";
         source = "cyex";
         sourceIp = lib.last server.routedAddresses;
-        rps = 3;
+        # Name history comes from the imported twitch-history table.
+        rps = 0;
         tagsRps = 1;
         peers = [
           "spanix=https://logs.spanix.team"
           "susgee=https://logs.susgee.dev"
         ];
-        peerRps = 1;
+        peerRps = 0;
         logsSources = [ ];
         logsRps = 0.5;
         logsMinFreeGb = 400;
@@ -77,6 +78,11 @@ in
     };
 
     firehosePeers.enable = true;
+
+    queryAssistant = {
+      url = "http://${myvars.private.homeTailnetAddress}:8788";
+      posts = true;
+    };
 
     ownerStyle.twitch.enable = true;
     ownerStyle.sevenTv.enable = true;
@@ -124,6 +130,7 @@ in
       defaultPrefix = "-";
       devEvalEnabled = true;
       queryFresnelUrl = myvars.private.fresnelGateway;
+      queryWakeWord = "derakkuma";
     };
   };
   services.bot.firehose.enable = lib.mkForce false;

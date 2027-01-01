@@ -40,6 +40,12 @@ in
       description = "Every address in routedPrefixes";
     };
 
+    readerProxyPort = lib.mkOption {
+      type = lib.types.port;
+      default = 8118;
+      description = "Port on tailnetAddress of the proxy that the assistant's readers use";
+    };
+
     hostKey = lib.mkOption {
       type = lib.types.str;
       default = cloud.hostKey;

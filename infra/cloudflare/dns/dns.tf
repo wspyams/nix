@@ -8,11 +8,19 @@ variable "server_address" {
   type        = string
 }
 
+variable "home_address" {
+  description = "Address of the desktop on the tailnet."
+  type        = string
+}
+
 locals {
-  names = toset(["api"])
+  addresses = {
+    api       = var.server_address
+    derakkuma = var.home_address
+  }
 
   found = {
-    for name in local.names :
+    for name in keys(local.addresses) :
     name => [for r in data.cloudflare_dns_records.all.result : r.id if r.type == "A" && r.name == "${name}.${var.zone}"]
   }
 }
@@ -34,12 +42,12 @@ import {
 }
 
 resource "cloudflare_dns_record" "this" {
-  for_each = local.names
+  for_each = local.addresses
 
   zone_id = data.cloudflare_zone.this.zone_id
   type    = "A"
   name    = "${each.key}.${var.zone}"
-  content = var.server_address
+  content = each.value
   ttl     = 1 # automatic
   proxied = false
 
