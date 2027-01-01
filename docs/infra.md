@@ -6,7 +6,7 @@ What exists outside NixOS, as [OpenTofu](https://opentofu.org) code. One folder 
 infra/
 ├── flake.nix          OpenTofu with the providers, from the main flake's nixpkgs
 └── cloudflare/
-    └── dns/           api.yamil.sh, firehose.yamil.sh, derakkuma.yamil.sh
+    └── dns/           api.yamil.sh, derakkuma.yamil.sh
 ```
 
 ```sh
@@ -20,7 +20,7 @@ Running `run.sh` can change the live service. Credentials come from environment 
 
 ## DNS on Cloudflare
 
-Managed here: the A records of `api.yamil.sh` and `firehose.yamil.sh`, with the public address of `cloud` from [`vars/servers.nix`](../vars/servers.nix), and of
+Managed here: the A record of `api.yamil.sh`, with the public address of `cloud` from [`vars/servers.nix`](../vars/servers.nix), and of
 `derakkuma.yamil.sh`, the assistant's app, with the tailnet address of `home`. Only the tailnet can reach that address, but anyone can look it up.
 
 Not managed here: every other record of the zone. They are never changed or deleted.

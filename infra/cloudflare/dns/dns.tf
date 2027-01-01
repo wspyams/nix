@@ -16,7 +16,6 @@ variable "home_address" {
 locals {
   addresses = {
     api       = var.server_address
-    firehose  = var.server_address
     derakkuma = var.home_address
   }
 
