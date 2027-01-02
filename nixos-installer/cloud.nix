@@ -209,6 +209,12 @@ in
               PasswordAuthentication = false;
               KbdInteractiveAuthentication = false;
               PermitRootLogin = "prohibit-password";
+              KexAlgorithms = [
+                "mlkem768x25519-sha256"
+                "mlkem768nistp256-sha256"
+                "sntrup761x25519-sha512"
+                "sntrup761x25519-sha512@openssh.com"
+              ];
             };
           };
           users.users.root.openssh.authorizedKeys.keys = server.loginKeys;

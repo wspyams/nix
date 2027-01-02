@@ -30,7 +30,13 @@ in
       useACMEHost = domain;
       # The addresses of finished sign-ins have codes in them.
       logFormat = null;
-      extraConfig = "reverse_proxy ${host}:${toString port}";
+      extraConfig = ''
+        tls {
+          protocols tls1.3
+          curves x25519mlkem768
+        }
+        reverse_proxy ${host}:${toString port}
+      '';
     };
   };
   networking.firewall.interfaces.${config.services.tailscale.interfaceName}.allowedTCPPorts = [ 443 ];
