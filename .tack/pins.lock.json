@@ -42,9 +42,9 @@
     "type": "git",
     "url": "file:///home/yamil/bot",
     "ref": "refs/heads/main",
-    "rev": "94ee3ebc336369eabfb9f86996be9a7bac9c1c9f",
-    "narHash": "sha256-Ct12mIA7RkurnHWlKGGfPVj3iMbzzknRKqXeQghkt/o=",
-    "lastModified": 1798824393
+    "rev": "1cd9f73152fbd8e209cdc679e1e14f9834dc3b04",
+    "narHash": "sha256-KZrLkvpzAJIwl5IX7ZiKEZnvx21Q/m6n5JjJUsMkfNs=",
+    "lastModified": 1798851764
   },
   "catppuccin-userstyles": {
     "type": "github",
