@@ -38,6 +38,13 @@
             pkgs.sbctl
           ];
 
+          services.openssh.settings.KexAlgorithms = [
+            "mlkem768x25519-sha256"
+            "mlkem768nistp256-sha256"
+            "sntrup761x25519-sha512"
+            "sntrup761x25519-sha512@openssh.com"
+          ];
+
           services.getty.autologinUser = lib.mkForce "root";
           users.motd = ''
 

@@ -9,6 +9,13 @@ let
   server = myvars.servers.cloud;
   inherit (myvars.private.cloud) notice;
   inherit (config.services.botStack) apiDomain;
+  logsDomain = "logs.yamil.sh";
+  pqTls = lib.mkAfter ''
+    tls {
+      protocols tls1.3
+      curves x25519mlkem768
+    }
+  '';
 in
 {
   # chat_minute is partitioned by day in the server's time zone.
@@ -89,7 +96,7 @@ in
 
     logs = {
       enable = true;
-      domain = "logs.yamil.sh";
+      domain = logsDomain;
       optOut.enable = true;
       settings = {
         contactUserId = "895191735";
@@ -101,9 +108,17 @@ in
     feed.enable = false;
   };
 
-  services.caddy.virtualHosts."firehose.yamil.sh".extraConfig = ''
-    respond "firehose.yamil.sh is retired. Connect to wss://${apiDomain}/firehose?jsonBasic=true" 410
-  '';
+  services.caddy.virtualHosts = {
+    "firehose.yamil.sh".extraConfig = ''
+      respond "firehose.yamil.sh is retired. Connect to wss://${apiDomain}/firehose?jsonBasic=true" 410
+      tls {
+        protocols tls1.3
+        curves x25519mlkem768
+      }
+    '';
+    ${apiDomain}.extraConfig = pqTls;
+    ${logsDomain}.extraConfig = pqTls;
+  };
   # Only set by the bot's module for a stream with a domain of its own.
   systemd.services.caddy.serviceConfig.LimitNOFILE = 1048576;
 
